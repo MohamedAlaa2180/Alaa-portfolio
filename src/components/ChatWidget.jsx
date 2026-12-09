@@ -52,6 +52,16 @@ const ChatWidget = () => {
 
   useEffect(() => () => recognitionRef.current?.abort(), []);
 
+  // Other parts of the page (the hero desk) can open the assistant.
+  useEffect(() => {
+    const onOpen = () => {
+      playOpenCard();
+      setOpen(true);
+    };
+    window.addEventListener('chat:open', onOpen);
+    return () => window.removeEventListener('chat:open', onOpen);
+  }, []);
+
   const toggle = () => {
     if (open) playCloseCard();
     else playOpenCard();

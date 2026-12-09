@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Bot, Gamepad2, Glasses, Monitor, Play, Smartphone, X } from 'lucide-react';
@@ -126,6 +126,13 @@ const Projects = () => {
     rememberedTab = id;
     setActiveId(id);
   };
+
+  // The hero desk can open a tab directly.
+  useEffect(() => {
+    const onSelect = (e) => TABS.some((tab) => tab.id === e.detail) && select(e.detail);
+    window.addEventListener('showcase:select', onSelect);
+    return () => window.removeEventListener('showcase:select', onSelect);
+  }, []);
 
   const play = (project) => {
     playOpenCard();

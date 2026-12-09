@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useInView } from 'framer-motion';
+import { animate, motion, useInView } from 'framer-motion';
 import { ArrowDown, FileText, Github, Linkedin, Mail } from 'lucide-react';
-import { personalInfo, personas, stats } from '../data';
+import { personalInfo, stats } from '../data';
 import { personalInfoAr } from '../data.ar';
 import { pick, useLang } from '../i18n';
 import { useUi } from '../ui';
 import { btnSoundProps, externalLinkSoundProps } from '../uiSounds';
 import WhatsappIcon from './ui/WhatsappIcon';
-
-const ROTATE_MS = 2800;
+import DeskScene from './DeskScene';
 
 const Counter = ({ value, suffix }) => {
   const ref = useRef(null);
@@ -31,87 +30,6 @@ const Counter = ({ value, suffix }) => {
       {display}
       {suffix !== '+' ? suffix : ''}
     </span>
-  );
-};
-
-/** Circular portrait that cycles through the persona photos and role labels. */
-const PersonaPortrait = ({ lang }) => {
-  const [index, setIndex] = useState(0);
-  const [failed, setFailed] = useState({});
-  const persona = personas[index];
-
-  // The photo shown is the current persona's, or the last persona photo before it.
-  const withImages = personas.map((p, i) => ({ ...p, i })).filter((p) => p.image && !failed[p.id]);
-  const photo =
-    [...withImages].reverse().find((p) => p.i <= index) ?? withImages[withImages.length - 1];
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % personas.length), ROTATE_MS);
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-[26rem]">
-      {/* Glow and rings */}
-      <div className="absolute inset-[8%] rounded-full bg-gradient-to-br from-primary/25 via-transparent to-gold/25 blur-2xl" />
-      <motion.div
-        className="absolute inset-[4%] rounded-full border border-dashed border-gold/25"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-      />
-      <div className="absolute inset-[10%] rounded-full border border-primary/20" />
-
-      {/* HUD crosshair */}
-      <div className="absolute inset-x-[2%] top-1/2 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-      <div className="absolute inset-y-[2%] start-1/2 w-px bg-gradient-to-b from-transparent via-primary/30 to-transparent" />
-      <motion.span
-        className="absolute start-[12%] top-[36%] h-2 w-2 rounded-full bg-gold shadow-[0_0_10px_rgba(242,193,78,0.9)]"
-        animate={{ opacity: [0.3, 1, 0.3] }}
-        transition={{ duration: 2.4, repeat: Infinity }}
-      />
-      <motion.span
-        className="absolute end-[10%] top-[56%] h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_rgba(56,182,240,0.9)]"
-        animate={{ opacity: [1, 0.3, 1] }}
-        transition={{ duration: 2.4, repeat: Infinity }}
-      />
-
-      {/* Photo */}
-      <div className="absolute inset-[13%] overflow-hidden rounded-full border-2 border-white/10 bg-dark-card shadow-2xl shadow-black/60">
-        <AnimatePresence mode="popLayout">
-          {photo && (
-            <motion.img
-              key={photo.id}
-              src={photo.image}
-              alt={`${personalInfo.name} — ${pick(lang, persona.label, persona.labelAr)}`}
-              initial={{ opacity: 0, scale: 1.06 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8 }}
-              className="absolute inset-0 h-full w-full object-cover object-top"
-              onError={() => setFailed((f) => ({ ...f, [photo.id]: true }))}
-            />
-          )}
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent" />
-      </div>
-
-      {/* Role badge */}
-      <div className="absolute inset-x-0 bottom-[2%] flex justify-center">
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={persona.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
-            className="rounded-full border border-gold/70 bg-dark/85 px-5 py-2 text-sm font-bold text-gold shadow-lg shadow-black/50 backdrop-blur"
-          >
-            {pick(lang, persona.label, persona.labelAr)}
-          </motion.span>
-        </AnimatePresence>
-      </div>
-    </div>
   );
 };
 
@@ -214,7 +132,7 @@ const Hero = () => {
         </div>
 
         <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
-          <PersonaPortrait lang={lang} />
+          <DeskScene />
         </motion.div>
       </div>
 

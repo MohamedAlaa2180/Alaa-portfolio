@@ -1249,17 +1249,31 @@ export const stats = [
   { id: "companies", value: 7, suffix: "", labelKey: "statCompanies" }
 ];
 
-// The row of portraits in the hero, one per role. Put the photos in
-// public/personas/ and set `image`; a persona without an image shows its icon.
-export const personas = [
-  { id: "lead", label: "Team Lead", labelAr: "قائد فريق", icon: "users", image: "/Alaa-portfolio/profile.jpeg" },
-  { id: "unity", label: "Unity Engineer", labelAr: "مهندس Unity", icon: "code", image: null },
-  { id: "vr", label: "VR Developer", labelAr: "مطور واقع افتراضي", icon: "glasses", image: null },
-  { id: "gamer", label: "Game Developer", labelAr: "مطور ألعاب", icon: "gamepad", image: null },
-  { id: "multiplayer", label: "Multiplayer", labelAr: "أنظمة الأونلاين", icon: "network", image: null },
-  { id: "mentor", label: "Mentor", labelAr: "مدرب ومرشد", icon: "graduation", image: null },
-  { id: "ai", label: "AI Tinkerer", labelAr: "مطور ذكاء اصطناعي", icon: "sparkles", image: null }
-];
+// Hero illustration: cartoon Mohamed at an isometric desk full of items from his projects.
+// The artist delivers each layer as a transparent PNG in public/desk/ (see docs/ARTIST_BRIEF.md).
+// x / y / w are percentages of the scene (4:3). `depth` drives the mouse parallax.
+// Until a layer's image exists, the scene shows an icon bubble in its place.
+// action: { type: 'project', id } | { type: 'section', id } | { type: 'tab', id } | { type: 'cv' } | { type: 'chat' }
+export const deskScene = {
+  base: "/Alaa-portfolio/desk/desk.png",
+  character: {
+    image: "/Alaa-portfolio/desk/character.png",
+    fallback: "/Alaa-portfolio/profile.jpeg",
+    x: 50, y: 50, w: 30, depth: 0.4
+  },
+  items: [
+    { id: "monitor", icon: "monitor", x: 50, y: 17, w: 26, depth: 0.5, label: "Unity · 7+ years", labelAr: "Unity · أكثر من 7 سنوات", action: { type: "section", id: "experience" } },
+    { id: "headset", icon: "glasses", x: 79, y: 33, w: 13, depth: 0.8, label: "VR & XR projects", labelAr: "مشاريع الواقع الافتراضي", action: { type: "tab", id: "vr" } },
+    { id: "phone", icon: "smartphone", x: 22, y: 52, w: 9, depth: 0.9, label: "Jelly Jam", labelAr: "Jelly Jam", action: { type: "project", id: "jelly-jam" } },
+    { id: "microbus", icon: "bus", x: 74, y: 80, w: 17, depth: 1, label: "El Ogra Yasta", labelAr: "الأجرة يسطا", action: { type: "project", id: "el-ogra-yasta" } },
+    { id: "turtle", icon: "turtle", x: 15, y: 30, w: 11, depth: 0.7, label: "Environment Heroes", labelAr: "أبطال البيئة", action: { type: "project", id: "environment-heroes" } },
+    { id: "cards", icon: "cards", x: 28, y: 80, w: 11, depth: 1, label: "Kortifo · 200K+ downloads", labelAr: "كورتيفو · أكثر من 200 ألف تحميل", action: { type: "project", id: "kortifo" } },
+    { id: "cardboard", icon: "box", x: 86, y: 56, w: 10, depth: 0.9, label: "Experience Makkah · 250K+", labelAr: "تجربة مكة · أكثر من 250 ألف", action: { type: "project", id: "experience-makkah" } },
+    { id: "mug", icon: "coffee", x: 10, y: 64, w: 8, depth: 0.8, label: "Let's talk over tea", labelAr: "نتكلم على كوباية شاي", action: { type: "section", id: "contact" } },
+    { id: "cv", icon: "file", x: 28, y: 16, w: 10, depth: 0.6, label: "My CV", labelAr: "السيرة الذاتية", action: { type: "cv" } },
+    { id: "robot", icon: "bot", x: 88, y: 12, w: 9, depth: 0.5, label: "Ask my AI assistant", labelAr: "اسأل المساعد الذكي", action: { type: "chat" } }
+  ]
+};
 
 // Companies and clients grid. Drop a logo in public/logos/ and set `logo`.
 export const companies = [
