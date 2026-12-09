@@ -17,7 +17,7 @@ export const strings = {
     heroExplore: 'Explore Experience & Works',
     heroCv: 'View & Download CV',
     heroScroll: 'Scroll down for Experience & Showcase',
-    heroBadge: '7+ years building games, VR training & interactive simulations',
+    heroBadge: '8+ years building games, VR training & interactive simulations',
     backHome: 'Back to Home',
     backExperience: 'Back to Experience & Credentials',
     backWorks: 'Back to Showcase & Works',
