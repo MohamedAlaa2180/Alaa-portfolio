@@ -7,16 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#38bdf8',
-        secondary: '#a78bfa',
-        accent: '#f5b942',
-        dark: '#070b14',
-        'dark-light': '#0e1524',
-        'dark-card': '#121b2e',
+        primary: '#38b6f0',
+        brand: '#1f7fb6',
+        secondary: '#f2c14e',
+        gold: '#f2c14e',
+        accent: '#f2c14e',
+        dark: '#050a12',
+        'dark-light': '#08101c',
+        'dark-card': '#0b1422',
       },
       fontFamily: {
-        sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', 'Cairo', 'Inter', 'sans-serif'],
+        sans: ['Outfit', 'Cairo', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'Cairo', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'Consolas', 'monospace'],
       },
       keyframes: {

@@ -21,8 +21,8 @@ const initials = (name) =>
     .toUpperCase();
 
 const SubHeading = ({ icon: Icon, children }) => (
-  <h3 className="mb-6 flex items-center gap-3 font-display text-2xl font-bold text-slate-900 dark:text-white">
-    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
+  <h3 className="mb-6 flex items-center gap-3 font-display text-2xl font-bold text-gold">
+    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
       <Icon size={20} />
     </span>
     {children}
@@ -38,46 +38,38 @@ const reveal = (delay = 0) => ({
 
 const TimelineItem = ({ job, jobAr, index }) => {
   const { t, lang } = useLang();
-  const [open, setOpen] = useState(index === 0);
+  const [open, setOpen] = useState(false);
   const achievements = pick(lang, job.achievements, jobAr?.achievements);
   const shown = open ? achievements : achievements.slice(0, VISIBLE_ACHIEVEMENTS);
   const current = index === 0;
 
   return (
-    <motion.li {...reveal(0.05)} className="relative ps-12 sm:ps-16">
+    <motion.li {...reveal(0.05)} className="relative ps-10 sm:ps-12">
       <span
-        className={`absolute start-0 top-1 flex h-9 w-9 items-center justify-center rounded-xl border text-xs font-bold sm:h-11 sm:w-11 ${
-          current
-            ? 'border-primary bg-primary text-slate-950 shadow-lg shadow-primary/40'
-            : 'border-slate-300 dark:border-white/15 bg-white dark:bg-dark-card text-slate-700 dark:text-slate-200'
+        className={`absolute start-[0.55rem] top-7 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-gold rtl:translate-x-1/2 ${
+          current ? 'shadow-[0_0_0_5px_rgba(242,193,78,0.18),0_0_16px_rgba(242,193,78,0.8)]' : 'shadow-[0_0_0_4px_rgba(242,193,78,0.12)]'
         }`}
-      >
-        {initials(job.company)}
-      </span>
-      <article className="card p-6 transition hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h4 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-              {pick(lang, job.position, jobAr?.position)}
-            </h4>
-            <p className="mt-1 flex items-center gap-2 font-semibold text-sky-700 dark:text-primary">
-              <Briefcase size={16} />
-              {job.company}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 text-sm text-slate-500 dark:text-slate-400 sm:flex-col sm:items-end">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-white/5 px-3 py-1">
-              <Calendar size={14} />
-              {pick(lang, job.period, jobAr?.period)}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-1">
-              <MapPin size={14} />
+      />
+      <article className="relative rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition hover:border-gold/40 hover:bg-white/[0.04]">
+        <span className="absolute end-5 top-5 flex h-12 w-12 items-center justify-center rounded-xl border border-gold/40 bg-[#0c2238] font-display text-sm font-extrabold text-white shadow-inner">
+          {initials(job.company)}
+        </span>
+        <div className="pe-16">
+          <p className="text-sm font-bold text-gold" dir="auto">
+            {pick(lang, job.period, jobAr?.period)}
+          </p>
+          <h4 className="mt-1 font-display text-xl font-bold text-white">{pick(lang, job.position, jobAr?.position)}</h4>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-primary">
+            <span>{job.company}</span>
+            <span className="text-slate-500">•</span>
+            <span className="inline-flex items-center gap-1 text-slate-400">
+              <MapPin size={13} />
               {pick(lang, job.location, jobAr?.location)}
             </span>
-          </div>
+          </p>
         </div>
 
-        <ul className="mt-5 space-y-2.5">
+        <ul className="mt-4 space-y-2">
           <AnimatePresence initial={false}>
             {shown.map((a) => (
               <motion.li
@@ -85,9 +77,9 @@ const TimelineItem = ({ job, jobAr, index }) => {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="flex gap-3 text-slate-700 dark:text-slate-300"
+                className="flex gap-3 text-[15px] text-slate-300"
               >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-primary to-secondary" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 <span>{a}</span>
               </motion.li>
             ))}
@@ -98,7 +90,7 @@ const TimelineItem = ({ job, jobAr, index }) => {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-700 dark:text-primary hover:underline"
+            className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-gold hover:underline"
             aria-expanded={open}
             {...btnSoundProps()}
           >
@@ -164,13 +156,13 @@ const Experience = () => {
   const certs = pick(lang, certifications, certificationsAr);
 
   return (
-    <section id="experience" className="section bg-white dark:bg-dark-light/40">
+    <section id="experience" className="section">
       <div className="section-inner">
-        <SectionHeading eyebrow={t('navExperience')} title={t('expTitle')} subtitle={t('expSubtitle')} />
+        <SectionHeading back={{ href: '#hero', label: t('backHome') }} title={t('expTitle')} subtitle={t('expSubtitle')} />
 
         {/* Career timeline */}
         <SubHeading icon={Briefcase}>{t('expCareer')}</SubHeading>
-        <ol className="relative space-y-6 before:absolute before:start-[1.1rem] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-primary before:via-secondary/50 before:to-transparent sm:before:start-[1.35rem]">
+        <ol className="relative space-y-5 before:absolute before:start-[0.55rem] before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-gold before:via-gold/50 before:to-transparent">
           {experience.map((job, i) => (
             <TimelineItem key={job.company + job.period} job={job} jobAr={experienceAr[i]} index={i} />
           ))}

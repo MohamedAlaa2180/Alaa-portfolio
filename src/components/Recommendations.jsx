@@ -100,9 +100,9 @@ export default function Recommendations() {
   );
 
   return (
-    <section id="recommendations" className="section bg-white dark:bg-dark-light/40">
+    <section id="recommendations" className="section">
       <div className="section-inner">
-        <SectionHeading eyebrow={t('navRecommendations')} title={t('recTitle')} subtitle={t('recSubtitle')} />
+        <SectionHeading back={{ href: '#projects', label: t('backWorks') }} title={t('recTitle')} subtitle={t('recSubtitle')} />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}

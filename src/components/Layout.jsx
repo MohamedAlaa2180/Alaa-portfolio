@@ -1,26 +1,19 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import Header from './Header';
 import ChatWidget from './ChatWidget';
 import CvModal from './CvModal';
 import BackToTop from './BackToTop';
+import CustomCursor from './CustomCursor';
 import { UiContext } from '../ui';
 import { useLang, pick } from '../i18n';
 import { personalInfo } from '../data';
 import { personalInfoAr } from '../data.ar';
 import { externalLinkSoundProps } from '../uiSounds';
 
-const THEME_KEY = 'portfolio-theme';
-
 const Layout = ({ children }) => {
   const { t, lang } = useLang();
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem(THEME_KEY) !== 'light');
   const [cvOpen, setCvOpen] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode);
-    localStorage.setItem(THEME_KEY, darkMode ? 'dark' : 'light');
-  }, [darkMode]);
 
   const openCv = useCallback(() => setCvOpen(true), []);
   const closeCv = useCallback(() => setCvOpen(false), []);
@@ -29,7 +22,7 @@ const Layout = ({ children }) => {
   return (
     <UiContext.Provider value={ui}>
       <div className="min-h-screen overflow-x-clip">
-        <Header darkMode={darkMode} onToggleTheme={() => setDarkMode((v) => !v)} />
+        <Header />
 
         <main>{children}</main>
 
@@ -65,6 +58,7 @@ const Layout = ({ children }) => {
           </div>
         </footer>
 
+        <CustomCursor />
         <BackToTop />
         <ChatWidget />
         <CvModal open={cvOpen} onClose={closeCv} />

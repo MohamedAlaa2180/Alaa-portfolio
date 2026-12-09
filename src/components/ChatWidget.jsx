@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bot, Mic, MicOff, Send, X } from 'lucide-react';
+import { Mic, MicOff, Send, X } from 'lucide-react';
 import { personalInfo } from '../data';
 import { useLang } from '../i18n';
 import { btnSoundProps, playCloseCard, playOpenCard } from '../uiSounds';
@@ -14,6 +14,8 @@ const SUGGESTIONS = {
   en: ['What is Kortifo?', 'Which projects are on Meta Quest?', 'What is his current role?'],
   ar: ['ما هي لعبة كورتيفو؟', 'ما المشاريع المتاحة على Meta Quest؟', 'ما هو دوره الحالي؟'],
 };
+
+const AVATAR = `${import.meta.env.BASE_URL}profile.jpeg`;
 
 const SpeechRecognition =
   typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
@@ -129,10 +131,10 @@ const ChatWidget = () => {
             style={{ height: 'min(34rem, calc(100vh - 7rem))' }}
             aria-label={t('chatTitle')}
           >
-            <header className="flex items-center gap-3 bg-gradient-to-r from-primary to-secondary px-4 py-3 text-slate-950">
-              <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/15">
-                <Bot size={20} />
-                <span className="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+            <header className="flex items-center gap-3 border-b border-gold/30 bg-gradient-to-r from-[#0c2238] to-[#13304b] px-4 py-3 text-white">
+              <span className="relative h-10 w-10 shrink-0 rounded-full border-2 border-gold">
+                <img src={AVATAR} alt="" className="h-full w-full rounded-full object-cover" />
+                <span className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-dark bg-emerald-500" />
               </span>
               <div className="min-w-0 flex-1">
                 <h2 className="text-sm font-bold">{t('chatTitle')}</h2>
@@ -142,13 +144,13 @@ const ChatWidget = () => {
                 href={`https://wa.me/${personalInfo.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg p-1.5 hover:bg-slate-950/10"
+                className="rounded-lg p-1.5 hover:bg-white/10"
                 aria-label={t('chatWhatsapp')}
                 title={t('chatWhatsapp')}
               >
                 <WhatsappIcon size={18} />
               </a>
-              <button type="button" onClick={toggle} className="rounded-lg p-1.5 hover:bg-slate-950/10" aria-label={t('chatClose')}>
+              <button type="button" onClick={toggle} className="rounded-lg p-1.5 hover:bg-white/10" aria-label={t('chatClose')}>
                 <X size={18} />
               </button>
             </header>
@@ -179,7 +181,7 @@ const ChatWidget = () => {
                   dir="auto"
                   className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${
                     message.role === 'user'
-                      ? 'ms-auto bg-primary text-slate-950'
+                      ? 'ms-auto bg-brand text-white'
                       : 'bg-slate-100 text-slate-800 dark:bg-dark-card dark:text-slate-100'
                   }`}
                 >
@@ -227,7 +229,7 @@ const ChatWidget = () => {
               <button
                 type="submit"
                 disabled={sending || !input.trim()}
-                className="rounded-xl bg-primary p-2 text-slate-950 transition-colors hover:bg-primary/90 disabled:opacity-50"
+                className="rounded-xl bg-gold p-2 text-slate-950 transition-colors hover:bg-gold/90 disabled:opacity-50"
                 aria-label={t('chatSend')}
                 {...btnSoundProps()}
               >
@@ -241,17 +243,27 @@ const ChatWidget = () => {
       <motion.button
         type="button"
         onClick={toggle}
-        whileHover={{ scale: 1.05 }}
+        whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
-        className="flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary py-2 pe-5 ps-2 text-sm font-semibold text-slate-950 shadow-xl shadow-primary/30"
+        className="group relative h-16 w-16 rounded-full bg-gradient-to-br from-gold to-[#b9861e] p-[3px] shadow-[0_0_28px_rgba(242,193,78,0.35)]"
         aria-expanded={open}
         aria-label={open ? t('chatClose') : t('chatTitle')}
+        title={open ? t('chatClose') : t('chatOpen')}
         {...btnSoundProps()}
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/15">
-          {open ? <X size={18} /> : <Bot size={20} />}
-        </span>
-        {open ? t('chatClose') : t('chatOpen')}
+        {open ? (
+          <span className="flex h-full w-full items-center justify-center rounded-full bg-dark text-gold">
+            <X size={24} />
+          </span>
+        ) : (
+          <img src={AVATAR} alt="" className="h-full w-full rounded-full object-cover" />
+        )}
+        <span className="absolute bottom-0.5 end-0.5 h-4 w-4 rounded-full border-[3px] border-dark bg-emerald-500" />
+        {!open && (
+          <span className="pointer-events-none absolute end-full top-1/2 me-3 -translate-y-1/2 whitespace-nowrap rounded-full border border-gold/40 bg-dark/90 px-3 py-1.5 text-xs font-bold text-gold opacity-0 transition group-hover:opacity-100">
+            {t('chatOpen')}
+          </span>
+        )}
       </motion.button>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Music, Music2 } from 'lucide-react';
+import { Music } from 'lucide-react';
 import { useLang } from '../i18n';
 import { btnSoundProps } from '../uiSounds';
 
@@ -7,8 +7,8 @@ import { btnSoundProps } from '../uiSounds';
 // the button stays hidden until that file exists.
 const TRACK = `${import.meta.env.BASE_URL}music/background.mp3`;
 
-const MusicToggle = () => {
-  const { t } = useLang();
+const MusicToggle = ({ className = '' }) => {
+  const { t, isAr } = useLang();
   const [available, setAvailable] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
@@ -49,13 +49,17 @@ const MusicToggle = () => {
     <button
       type="button"
       onClick={toggle}
-      className={`icon-btn relative ${playing ? 'text-primary' : ''}`}
+      className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-bold transition ${
+        playing
+          ? 'border-gold bg-gold text-slate-950 shadow-[0_0_18px_rgba(242,193,78,0.45)]'
+          : 'border-gold/70 text-gold hover:bg-gold/10'
+      } ${className}`}
       aria-label={playing ? t('musicOff') : t('musicOn')}
       aria-pressed={playing}
       {...btnSoundProps()}
     >
-      {playing ? <Music2 size={19} className="animate-pulse" /> : <Music size={19} />}
-      {playing && <span className="absolute top-2 end-2 h-1.5 w-1.5 rounded-full bg-primary" />}
+      <Music size={16} className={playing ? 'animate-pulse' : ''} />
+      {isAr ? 'موسيقى' : 'Music'}
     </button>
   );
 };

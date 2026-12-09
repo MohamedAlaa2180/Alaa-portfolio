@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Bot, Gamepad2, Glasses, LayoutGrid, Monitor, Play, Smartphone, X } from 'lucide-react';
+import { ArrowUpRight, Bot, Gamepad2, Glasses, Monitor, Play, Smartphone, X } from 'lucide-react';
 import { projects } from '../data';
 import { projectsAr } from '../data.ar';
 import { pick, useLang } from '../i18n';
@@ -19,19 +19,41 @@ export function projectCategory(p) {
 }
 
 const TABS = [
-  { id: 'all', key: 'worksAll', Icon: LayoutGrid },
-  { id: 'vr', key: 'worksVr', Icon: Glasses },
-  { id: 'mobile', key: 'worksMobile', Icon: Smartphone },
-  { id: 'pc', key: 'worksPc', Icon: Monitor },
-  { id: 'ai', key: 'worksAi', Icon: Bot },
+  { id: 'vr', key: 'worksVr', Icon: Glasses, tint: 'text-pink-400 border-pink-400/40 bg-pink-500/10' },
+  { id: 'mobile', key: 'worksMobile', Icon: Smartphone, tint: 'text-amber-300 border-amber-300/40 bg-amber-400/10' },
+  { id: 'pc', key: 'worksPc', Icon: Monitor, tint: 'text-violet-300 border-violet-300/40 bg-violet-400/10' },
+  { id: 'ai', key: 'worksAi', Icon: Bot, tint: 'text-sky-300 border-sky-300/40 bg-sky-400/10' },
 ]
-  .map((tab) => ({
-    ...tab,
-    items: tab.id === 'all' ? projects : projects.filter((p) => projectCategory(p) === tab.id),
-  }))
+  .map((tab) => ({ ...tab, items: projects.filter((p) => projectCategory(p) === tab.id) }))
   .filter((tab) => tab.items.length > 0);
 
-let rememberedTab = 'all';
+// Projects of a tab, grouped by studio / company in first-seen order.
+function groupByCompany(items) {
+  const groups = new Map();
+  items.forEach((p) => {
+    const key = p.company || 'Other';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  });
+  return [...groups.entries()].map(([company, list]) => ({
+    company,
+    items: list,
+    platforms: [...new Set(list.flatMap((p) => p.platform.map((x) => x.replace(/\s*\(.*\)/, ''))))].slice(0, 4),
+  }));
+}
+
+const initials = (name) =>
+  name
+    .replace(/\(.*\)/, '')
+    .replace(/[^A-Za-z0-9 ]/g, ' ')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
+
+let rememberedTab = TABS[0]?.id;
 
 const ProjectCard = ({ project, onPlay }) => {
   const { t, lang } = useLang();
@@ -41,69 +63,54 @@ const ProjectCard = ({ project, onPlay }) => {
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.3 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-dark-card transition duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
+      className="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0d1729] transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-xl hover:shadow-black/40"
     >
-      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20">
+      <div className="relative aspect-video overflow-hidden bg-dark-card">
         {project.thumbnail && !broken ? (
           <img
             src={project.thumbnail}
             alt={project.title}
-            className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             onError={() => setBroken(true)}
             loading="lazy"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-slate-500">
-            {project.category === 'ai' ? <Bot size={56} /> : <Gamepad2 size={56} />}
+            {project.category === 'ai' ? <Bot size={48} /> : <Gamepad2 size={48} />}
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-60 transition group-hover:opacity-90" />
-        {video && (
+        <div className="absolute inset-0 bg-dark/10 transition group-hover:bg-dark/30" />
+        {video ? (
           <button
             type="button"
             onClick={() => onPlay(project)}
-            className="absolute inset-0 z-10 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-xl transition duration-300 hover:scale-110 hover:bg-primary group-hover:opacity-100 sm:opacity-0"
+            className="absolute start-1/2 top-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold/90 text-slate-950 shadow-[0_0_24px_rgba(242,193,78,0.55)] transition duration-300 hover:scale-110 hover:bg-gold rtl:translate-x-1/2"
             aria-label={`${t('worksPlay')}: ${project.title}`}
             {...btnSoundProps()}
           >
-            <Play size={26} className="ms-1" fill="currentColor" />
+            <Play size={20} className="ms-0.5" fill="currentColor" />
           </button>
-        )}
-        {project.company && (
-          <span className="absolute start-3 top-3 rounded-full bg-slate-950/60 px-3 py-1 text-xs font-medium text-white backdrop-blur" dir="ltr">
-            {project.company}
+        ) : (
+          <span className="absolute start-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-950 opacity-0 transition group-hover:opacity-100 rtl:translate-x-1/2">
+            <ArrowUpRight size={20} className="rtl:-scale-x-100" />
           </span>
         )}
       </div>
 
       <Link
         to={`/project/${project.id}`}
-        className="flex flex-1 flex-col p-5 after:absolute after:inset-0 after:content-['']"
+        className="flex flex-1 flex-col px-4 py-3.5 after:absolute after:inset-0 after:content-['']"
+        aria-label={`${t('worksDetails')}: ${project.title}`}
         {...projectCardSoundProps()}
       >
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white transition group-hover:text-sky-700 dark:group-hover:text-primary">
-            {project.title}
-          </h3>
-          <ArrowUpRight
-            size={20}
-            className="shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary rtl:-scale-x-100"
-          />
-        </div>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        <h3 className="font-display font-bold text-white transition group-hover:text-gold">{project.title}</h3>
+        <p className="mt-1 line-clamp-2 text-sm text-slate-400">
           {pick(lang, project.shortDescription, projectsAr[project.id]?.shortDescription)}
         </p>
-        <div className="mt-4 flex flex-wrap gap-1.5" dir="ltr">
-          {project.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="chip">
-              {tag}
-            </span>
-          ))}
-        </div>
       </Link>
     </motion.article>
   );
@@ -133,13 +140,13 @@ const Projects = () => {
   return (
     <section id="projects" className="section">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-40 -start-40 h-96 w-96 rounded-full bg-secondary/10 blur-[120px]" />
+        <div className="absolute top-40 -start-40 h-96 w-96 rounded-full bg-brand/15 blur-[120px]" />
       </div>
       <div className="section-inner">
-        <SectionHeading eyebrow={t('navWorks')} title={t('worksTitle')} subtitle={t('worksSubtitle')} />
+        <SectionHeading back={{ href: '#experience', label: t('backExperience') }} title={t('worksTitle')} subtitle={t('worksSubtitle')} />
 
-        <div className="no-scrollbar -mx-4 mb-10 flex justify-start gap-2 overflow-x-auto px-4 sm:justify-center" role="tablist" aria-label={t('worksTitle')}>
-          {TABS.map(({ id, key, Icon, items }) => {
+        <div className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4" role="tablist" aria-label={t('worksTitle')}>
+          {TABS.map(({ id, key, Icon, tint, items }) => {
             const selected = id === active.id;
             return (
               <button
@@ -149,36 +156,59 @@ const Projects = () => {
                 aria-selected={selected}
                 aria-controls="projects-panel"
                 onClick={() => select(id)}
-                className={`relative inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                  selected ? 'text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                className={`flex flex-col items-center gap-3 rounded-2xl border px-4 py-6 text-sm font-bold transition ${
+                  selected
+                    ? 'border-gold/80 bg-gold/[0.07] text-gold shadow-[0_0_30px_rgba(242,193,78,0.12)]'
+                    : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/25 hover:text-white'
                 }`}
                 {...btnSoundProps()}
               >
-                {selected && (
-                  <motion.span
-                    layoutId="works-tab"
-                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-primary to-secondary shadow-lg shadow-primary/25"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                {!selected && <span className="absolute inset-0 -z-20 rounded-xl border border-slate-200 dark:border-white/10" />}
-                <Icon size={16} />
-                {t(key)}
-                <span className={`rounded-md px-1.5 text-xs ${selected ? 'bg-slate-950/15' : 'bg-slate-100 dark:bg-white/10'}`}>
-                  {items.length}
+                <span className={`flex h-11 w-11 items-center justify-center rounded-xl border ${tint}`}>
+                  <Icon size={22} />
+                </span>
+                <span>
+                  {t(key)} <span className="font-medium opacity-60">({items.length})</span>
                 </span>
               </button>
             );
           })}
         </div>
 
-        <motion.div id="projects-panel" role="tabpanel" layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {active.items.map((project) => (
-              <ProjectCard key={project.id} project={project} onPlay={play} />
-            ))}
+        <div id="projects-panel" role="tabpanel" className="space-y-8">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="space-y-8"
+            >
+              {groupByCompany(active.items).map((group) => (
+                <div key={group.company} className="rounded-3xl border border-white/10 bg-white/[0.015] p-4 sm:p-5">
+                  <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-gold/60 bg-gradient-to-r from-gold/[0.07] to-transparent px-5 py-4">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-xl font-extrabold text-white" dir="auto">
+                        {group.company}
+                      </h3>
+                      <p className="mt-0.5 text-sm font-semibold text-gold" dir="ltr">
+                        {group.items.length} {t('worksCount')} · {group.platforms.join(' · ')}
+                      </p>
+                    </div>
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-[#0c2238] font-display text-sm font-extrabold text-white">
+                      {initials(group.company)}
+                    </span>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {group.items.map((project) => (
+                      <ProjectCard key={project.id} project={project} onPlay={play} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       <Modal
