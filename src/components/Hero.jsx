@@ -67,7 +67,7 @@ const Hero = () => {
         </p>
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <motion.span
             {...fade(0)}
@@ -138,7 +138,7 @@ const Hero = () => {
 
       <a
         href="#experience"
-        className="absolute bottom-6 start-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-xs font-medium text-slate-400 hover:text-gold rtl:translate-x-1/2"
+        className="absolute bottom-6 start-1/2 hidden -translate-x-1/2 flex-col sm:flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-gold rtl:translate-x-1/2"
         {...btnSoundProps()}
       >
         {t('heroScroll')}

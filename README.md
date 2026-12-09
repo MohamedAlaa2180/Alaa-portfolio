@@ -121,7 +121,7 @@ The project uses Tailwind CSS. Customize:
 
 ### Redesign assets
 
-- **Hero desk illustration:** the artist's layers go in `public/desk/` (`desk.png`, `character.png`, and one PNG per item id in `deskScene` in `src/data.js`). Positions, labels and click actions are set in `deskScene`. Missing layers show an icon placeholder. Brief: `docs/ARTIST_BRIEF.md`.
+- **Hero desk illustration:** `public/desk/workspace.webp`. The clickable items are boxes in `deskScene.hotspots` in `src/data.js` (position and size in percent of the image, label and action). If the art changes, update the boxes.
 - **Company logos:** put logos in `public/logos/` and set `logo` on each entry of `companies` in `src/data.js`.
 - **Background music:** add `public/music/background.mp3`. The music button appears only when the file exists.
 - **Arabic content:** translations live in `src/data.ar.js` (content) and `src/i18n/strings.js` (UI text).

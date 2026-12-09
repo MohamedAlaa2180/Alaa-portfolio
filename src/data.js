@@ -1250,28 +1250,24 @@ export const stats = [
 ];
 
 // Hero illustration: cartoon Mohamed at an isometric desk full of items from his projects.
-// The artist delivers each layer as a transparent PNG in public/desk/ (see docs/ARTIST_BRIEF.md).
-// x / y / w are percentages of the scene (4:3). `depth` drives the mouse parallax.
-// Until a layer's image exists, the scene shows an icon bubble in its place.
+// Each hotspot is a box over one item, in percent of the image (x, y = top-left corner).
 // action: { type: 'project', id } | { type: 'section', id } | { type: 'tab', id } | { type: 'cv' } | { type: 'chat' }
 export const deskScene = {
-  base: "/Alaa-portfolio/desk/desk.png",
-  character: {
-    image: "/Alaa-portfolio/desk/character.png",
-    fallback: "/Alaa-portfolio/profile.jpeg",
-    x: 50, y: 50, w: 30, depth: 0.4
-  },
-  items: [
-    { id: "monitor", icon: "monitor", x: 50, y: 17, w: 26, depth: 0.5, label: "Unity · 7+ years", labelAr: "Unity · أكثر من 7 سنوات", action: { type: "section", id: "experience" } },
-    { id: "headset", icon: "glasses", x: 79, y: 33, w: 13, depth: 0.8, label: "VR & XR projects", labelAr: "مشاريع الواقع الافتراضي", action: { type: "tab", id: "vr" } },
-    { id: "phone", icon: "smartphone", x: 22, y: 52, w: 9, depth: 0.9, label: "Jelly Jam", labelAr: "Jelly Jam", action: { type: "project", id: "jelly-jam" } },
-    { id: "microbus", icon: "bus", x: 74, y: 80, w: 17, depth: 1, label: "El Ogra Yasta", labelAr: "الأجرة يسطا", action: { type: "project", id: "el-ogra-yasta" } },
-    { id: "turtle", icon: "turtle", x: 15, y: 30, w: 11, depth: 0.7, label: "Environment Heroes", labelAr: "أبطال البيئة", action: { type: "project", id: "environment-heroes" } },
-    { id: "cards", icon: "cards", x: 28, y: 80, w: 11, depth: 1, label: "Kortifo · 200K+ downloads", labelAr: "كورتيفو · أكثر من 200 ألف تحميل", action: { type: "project", id: "kortifo" } },
-    { id: "cardboard", icon: "box", x: 86, y: 56, w: 10, depth: 0.9, label: "Experience Makkah · 250K+", labelAr: "تجربة مكة · أكثر من 250 ألف", action: { type: "project", id: "experience-makkah" } },
-    { id: "mug", icon: "coffee", x: 10, y: 64, w: 8, depth: 0.8, label: "Let's talk over tea", labelAr: "نتكلم على كوباية شاي", action: { type: "section", id: "contact" } },
-    { id: "cv", icon: "file", x: 28, y: 16, w: 10, depth: 0.6, label: "My CV", labelAr: "السيرة الذاتية", action: { type: "cv" } },
-    { id: "robot", icon: "bot", x: 88, y: 12, w: 9, depth: 0.5, label: "Ask my AI assistant", labelAr: "اسأل المساعد الذكي", action: { type: "chat" } }
+  image: "/Alaa-portfolio/desk/workspace.webp",
+  width: 1448,
+  height: 1086,
+  hotspots: [
+    { id: "character", x: 29.7, y: 11.0, w: 23.5, h: 40.5, label: "That's me · my experience", labelAr: "ده أنا · خبراتي", action: { type: "section", id: "experience" } },
+    { id: "monitor", x: 53.5, y: 6.0, w: 28.0, h: 38.2, label: "Unity projects showcase", labelAr: "معرض مشاريع Unity", action: { type: "section", id: "projects" } },
+    { id: "turtle", x: 12.8, y: 4.6, w: 20.7, h: 20.7, label: "Environment Heroes", labelAr: "أبطال البيئة", action: { type: "project", id: "environment-heroes" } },
+    { id: "robot", x: 79.4, y: 17.5, w: 15.2, h: 29.0, label: "Ask my AI assistant", labelAr: "اسأل المساعد الذكي", action: { type: "chat" } },
+    { id: "headset", x: 73.2, y: 45.6, w: 20.0, h: 18.4, label: "VR & XR projects", labelAr: "مشاريع الواقع الافتراضي", action: { type: "tab", id: "vr" } },
+    { id: "cardboard", x: 69.1, y: 61.2, w: 13.5, h: 13.8, label: "Experience Makkah · 250K+", labelAr: "تجربة مكة · أكثر من 250 ألف", action: { type: "project", id: "experience-makkah" } },
+    { id: "cards", x: 50.1, y: 69.5, w: 18.0, h: 14.3, label: "Kortifo · 200K+ downloads", labelAr: "كورتيفو · أكثر من 200 ألف تحميل", action: { type: "project", id: "kortifo" } },
+    { id: "microbus", x: 30.4, y: 62.2, w: 19.0, h: 19.3, label: "El Ogra Yasta", labelAr: "الأجرة يسطا", action: { type: "project", id: "el-ogra-yasta" } },
+    { id: "mug", x: 20.7, y: 56.2, w: 9.0, h: 18.4, label: "Let's talk over tea", labelAr: "نتكلم على كوباية شاي", action: { type: "section", id: "contact" } },
+    { id: "phone", x: 11.0, y: 54.3, w: 9.7, h: 17.0, label: "Jelly Jam", labelAr: "Jelly Jam", action: { type: "project", id: "jelly-jam" } },
+    { id: "cv", x: 10.7, y: 41.0, w: 12.8, h: 14.3, label: "My CV", labelAr: "السيرة الذاتية", action: { type: "cv" } }
   ]
 };
 
