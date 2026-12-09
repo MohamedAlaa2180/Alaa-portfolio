@@ -10,10 +10,7 @@ const CHAT_API_URL = (
   import.meta.env.VITE_CHAT_API_URL || 'https://portfolio-assistant-4024.onrender.com'
 ).replace(/\/$/, '');
 
-const SUGGESTIONS = {
-  en: ['What is Kortifo?', 'Which projects are on Meta Quest?', 'What is his current role?'],
-  ar: ['ما هي لعبة كورتيفو؟', 'ما المشاريع المتاحة على Meta Quest؟', 'ما هو دوره الحالي؟'],
-};
+const SUGGESTIONS = ['What is Kortifo?', 'Which projects are on Meta Quest?', 'What is his current role?'];
 
 const AVATAR = `${import.meta.env.BASE_URL}profile.jpeg`;
 
@@ -21,7 +18,7 @@ const SpeechRecognition =
   typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 
 const ChatWidget = () => {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([]);
@@ -107,7 +104,7 @@ const ChatWidget = () => {
       return;
     }
     const recognition = new SpeechRecognition();
-    recognition.lang = lang === 'ar' ? 'ar-EG' : 'en-US';
+    recognition.lang = 'en-US';
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
     let finalText = '';
@@ -170,7 +167,7 @@ const ChatWidget = () => {
                 <div className="space-y-3">
                   <p className="text-sm text-slate-600 dark:text-slate-300">{t('chatIntro')}</p>
                   <div className="flex flex-col gap-2">
-                    {SUGGESTIONS[lang].map((suggestion) => (
+                    {SUGGESTIONS.map((suggestion) => (
                       <button
                         key={suggestion}
                         type="button"

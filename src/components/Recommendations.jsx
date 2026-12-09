@@ -74,10 +74,9 @@ const RecommendationCard = ({ rec }) => {
 };
 
 export default function Recommendations() {
-  const { t, isAr } = useLang();
+  const { t } = useLang();
   const scrollRef = useRef(null);
 
-  // In RTL "next" content sits to the left.
   const scrollByDir = (dir) => {
     const el = scrollRef.current;
     if (!el) return;
@@ -116,8 +115,8 @@ export default function Recommendations() {
             ))}
           </div>
           <div className="mt-6 flex justify-center gap-3" dir="ltr">
-            <Arrow dir={-1} Icon={ChevronLeft} label={isAr ? 'التالي' : 'Previous'} />
-            <Arrow dir={1} Icon={ChevronRight} label={isAr ? 'السابق' : 'Next'} />
+            <Arrow dir={-1} Icon={ChevronLeft} label="Previous" />
+            <Arrow dir={1} Icon={ChevronRight} label="Next" />
           </div>
         </motion.div>
       </div>

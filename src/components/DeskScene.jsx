@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { deskScene, personalInfo } from '../data';
-import { pick, useLang } from '../i18n';
 import { useUi } from '../ui';
 import { playCardClick, playCardHover } from '../uiSounds';
 
@@ -17,8 +16,8 @@ const SOFT_MASK = {
   maskComposite: 'intersect',
 };
 
-const Hotspot = ({ spot, onActivate, onHover, lang, hinted }) => {
-  const label = pick(lang, spot.label, spot.labelAr);
+const Hotspot = ({ spot, onActivate, onHover, hinted }) => {
+  const label = spot.label;
   // Background crop of the same picture, sized and placed to show only this box.
   const crop = {
     backgroundImage: `url(${deskScene.image})`,
@@ -60,7 +59,6 @@ const Hotspot = ({ spot, onActivate, onHover, lang, hinted }) => {
       {/* Label */}
       <span
         className={`pointer-events-none absolute left-1/2 z-30 -translate-x-1/2 ${spot.y > 50 ? 'bottom-full mb-1' : 'top-full mt-1'} whitespace-nowrap rounded-full border border-gold/60 bg-dark/95 px-3 py-1 text-xs font-bold text-gold opacity-0 shadow-lg transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100`}
-        dir={lang === 'ar' ? 'rtl' : 'ltr'}
       >
         {label}
       </span>
@@ -70,7 +68,6 @@ const Hotspot = ({ spot, onActivate, onHover, lang, hinted }) => {
 
 /** Interactive hero illustration. Every item on the desk opens a project, a section, the CV or the chat. */
 const DeskScene = () => {
-  const { lang } = useLang();
   const { openCv } = useUi();
   const navigate = useNavigate();
   const ref = useRef(null);
@@ -148,7 +145,7 @@ const DeskScene = () => {
           }}
         />
         {deskScene.hotspots.map((spot) => (
-          <Hotspot key={spot.id} spot={spot} onActivate={activate} onHover={setActiveSpot} lang={lang} hinted={!hovered} />
+          <Hotspot key={spot.id} spot={spot} onActivate={activate} onHover={setActiveSpot} hinted={!hovered} />
         ))}
       </motion.div>
     </div>

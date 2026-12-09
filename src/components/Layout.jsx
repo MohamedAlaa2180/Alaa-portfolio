@@ -6,13 +6,12 @@ import CvModal from './CvModal';
 import BackToTop from './BackToTop';
 import CustomCursor from './CustomCursor';
 import { UiContext } from '../ui';
-import { useLang, pick } from '../i18n';
+import { useLang } from '../i18n';
 import { personalInfo } from '../data';
-import { personalInfoAr } from '../data.ar';
 import { externalLinkSoundProps } from '../uiSounds';
 
 const Layout = ({ children }) => {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const [cvOpen, setCvOpen] = useState(false);
 
   const openCv = useCallback(() => setCvOpen(true), []);
@@ -30,7 +29,7 @@ const Layout = ({ children }) => {
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
             <div className="text-center sm:text-start">
               <p className="font-display font-semibold text-slate-900 dark:text-white">
-                {pick(lang, personalInfo.name, personalInfoAr.name)}
+                {personalInfo.name}
               </p>
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 &copy; {new Date().getFullYear()} · {t('footerRights')}

@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Bot, Gamepad2, Glasses, Monitor, Play, Smartphone, X } from 'lucide-react';
 import { projects } from '../data';
-import { projectsAr } from '../data.ar';
-import { pick, useLang } from '../i18n';
+import { useLang } from '../i18n';
 import { btnSoundProps, playCloseCard, playOpenCard, projectCardSoundProps } from '../uiSounds';
 import SectionHeading from './ui/SectionHeading';
 import Modal from './ui/Modal';
@@ -56,7 +55,7 @@ const initials = (name) =>
 let rememberedTab = TABS[0]?.id;
 
 const ProjectCard = ({ project, onPlay }) => {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const [broken, setBroken] = useState(false);
   const video = project.videos?.[0];
 
@@ -109,7 +108,7 @@ const ProjectCard = ({ project, onPlay }) => {
       >
         <h3 className="font-display font-bold text-white transition group-hover:text-gold">{project.title}</h3>
         <p className="mt-1 line-clamp-2 text-sm text-slate-400">
-          {pick(lang, project.shortDescription, projectsAr[project.id]?.shortDescription)}
+          {project.shortDescription}
         </p>
       </Link>
     </motion.article>

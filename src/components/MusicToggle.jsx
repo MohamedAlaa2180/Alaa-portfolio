@@ -8,7 +8,7 @@ import { btnSoundProps } from '../uiSounds';
 const TRACK = `${import.meta.env.BASE_URL}music/background.mp3`;
 
 const MusicToggle = ({ className = '' }) => {
-  const { t, isAr } = useLang();
+  const { t } = useLang();
   const [available, setAvailable] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
@@ -59,7 +59,7 @@ const MusicToggle = ({ className = '' }) => {
       {...btnSoundProps()}
     >
       <Music size={16} className={playing ? 'animate-pulse' : ''} />
-      {isAr ? 'موسيقى' : 'Music'}
+      Music
     </button>
   );
 };

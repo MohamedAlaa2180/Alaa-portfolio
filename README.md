@@ -124,7 +124,7 @@ The project uses Tailwind CSS. Customize:
 - **Hero desk illustration:** `public/desk/workspace.webp`. The clickable items are boxes in `deskScene.hotspots` in `src/data.js` (position and size in percent of the image, label and action). If the art changes, update the boxes.
 - **Company logos:** put logos in `public/logos/` and set `logo` on each entry of `companies` in `src/data.js`.
 - **Background music:** add `public/music/background.mp3`. The music button appears only when the file exists.
-- **Arabic content:** translations live in `src/data.ar.js` (content) and `src/i18n/strings.js` (UI text).
+- **UI text:** button and heading labels live in `src/i18n/strings.js`.
 
 ### Add Project Images
 

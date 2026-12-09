@@ -1257,17 +1257,17 @@ export const deskScene = {
   width: 1448,
   height: 1086,
   hotspots: [
-    { id: "character", x: 29.7, y: 11.0, w: 23.5, h: 40.5, label: "That's me · my experience", labelAr: "ده أنا · خبراتي", action: { type: "section", id: "experience" } },
-    { id: "monitor", x: 53.5, y: 6.0, w: 28.0, h: 38.2, label: "Unity projects showcase", labelAr: "معرض مشاريع Unity", action: { type: "section", id: "projects" } },
-    { id: "turtle", x: 12.8, y: 4.6, w: 20.7, h: 20.7, label: "Environment Heroes", labelAr: "أبطال البيئة", action: { type: "project", id: "environment-heroes" } },
-    { id: "robot", x: 79.4, y: 17.5, w: 15.2, h: 29.0, label: "Ask my AI assistant", labelAr: "اسأل المساعد الذكي", action: { type: "chat" } },
-    { id: "headset", x: 73.2, y: 45.6, w: 20.0, h: 18.4, label: "VR & XR projects", labelAr: "مشاريع الواقع الافتراضي", action: { type: "tab", id: "vr" } },
-    { id: "cardboard", x: 69.1, y: 61.2, w: 13.5, h: 13.8, label: "Experience Makkah · 250K+", labelAr: "تجربة مكة · أكثر من 250 ألف", action: { type: "project", id: "experience-makkah" } },
-    { id: "cards", x: 50.1, y: 69.5, w: 18.0, h: 14.3, label: "Kortifo · 200K+ downloads", labelAr: "كورتيفو · أكثر من 200 ألف تحميل", action: { type: "project", id: "kortifo" } },
-    { id: "microbus", x: 30.4, y: 62.2, w: 19.0, h: 19.3, label: "El Ogra Yasta", labelAr: "الأجرة يسطا", action: { type: "project", id: "el-ogra-yasta" } },
-    { id: "mug", x: 20.7, y: 56.2, w: 9.0, h: 18.4, label: "Let's talk over tea", labelAr: "نتكلم على كوباية شاي", action: { type: "section", id: "contact" } },
-    { id: "phone", x: 11.0, y: 54.3, w: 9.7, h: 17.0, label: "Jelly Jam", labelAr: "Jelly Jam", action: { type: "project", id: "jelly-jam" } },
-    { id: "cv", x: 10.7, y: 41.0, w: 12.8, h: 14.3, label: "My CV", labelAr: "السيرة الذاتية", action: { type: "cv" } }
+    { id: "character", x: 29.7, y: 11.0, w: 23.5, h: 40.5, label: "That's me · my experience", action: { type: "section", id: "experience" } },
+    { id: "monitor", x: 53.5, y: 6.0, w: 28.0, h: 38.2, label: "Unity projects showcase", action: { type: "section", id: "projects" } },
+    { id: "turtle", x: 12.8, y: 4.6, w: 20.7, h: 20.7, label: "Environment Heroes", action: { type: "project", id: "environment-heroes" } },
+    { id: "robot", x: 79.4, y: 17.5, w: 15.2, h: 29.0, label: "Ask my AI assistant", action: { type: "chat" } },
+    { id: "headset", x: 73.2, y: 45.6, w: 20.0, h: 18.4, label: "VR & XR projects", action: { type: "tab", id: "vr" } },
+    { id: "cardboard", x: 69.1, y: 61.2, w: 13.5, h: 13.8, label: "Experience Makkah · 250K+", action: { type: "project", id: "experience-makkah" } },
+    { id: "cards", x: 50.1, y: 69.5, w: 18.0, h: 14.3, label: "Kortifo · 200K+ downloads", action: { type: "project", id: "kortifo" } },
+    { id: "microbus", x: 30.4, y: 62.2, w: 19.0, h: 19.3, label: "El Ogra Yasta", action: { type: "project", id: "el-ogra-yasta" } },
+    { id: "mug", x: 20.7, y: 56.2, w: 9.0, h: 18.4, label: "Let's talk over tea", action: { type: "section", id: "contact" } },
+    { id: "phone", x: 11.0, y: 54.3, w: 9.7, h: 17.0, label: "Jelly Jam", action: { type: "project", id: "jelly-jam" } },
+    { id: "cv", x: 10.7, y: 41.0, w: 12.8, h: 14.3, label: "My CV", action: { type: "cv" } }
   ]
 };
 

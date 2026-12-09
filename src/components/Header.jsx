@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Globe, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLang } from '../i18n';
 import { btnSoundProps } from '../uiSounds';
 import MusicToggle from './MusicToggle';
@@ -40,22 +40,6 @@ export const Logo = ({ className = '' }) => (
     علاء
   </span>
 );
-
-const LangButton = () => {
-  const { t, toggleLang } = useLang();
-  return (
-    <button
-      type="button"
-      onClick={toggleLang}
-      className="inline-flex h-10 items-center gap-1.5 rounded-full border border-gold/70 px-4 text-sm font-bold text-gold transition hover:bg-gold/10"
-      aria-label={t('langSwitchLabel')}
-      {...btnSoundProps()}
-    >
-      <Globe size={16} />
-      {t('langSwitch')}
-    </button>
-  );
-};
 
 const SectionDots = ({ active }) => {
   const { t } = useLang();
@@ -141,13 +125,11 @@ const Header = () => {
               </a>
             ))}
             <span className="mx-1 h-6 w-px bg-white/10" />
-            <LangButton />
             <MusicToggle />
           </nav>
 
           {/* Mobile controls */}
           <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-dark-light/80 p-1.5 backdrop-blur-xl lg:hidden">
-            <LangButton />
             <MusicToggle />
             <button
               type="button"

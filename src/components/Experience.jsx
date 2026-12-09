@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Award, Briefcase, Building2, Calendar, ChevronDown, GraduationCap, MapPin, Wrench, Layers } from 'lucide-react';
 import { activities, certifications, companies, education, experience, skills, tools } from '../data';
-import { activitiesAr, certificationsAr, educationAr, experienceAr, skillCategoriesAr } from '../data.ar';
-import { pick, useLang } from '../i18n';
+import { useLang } from '../i18n';
 import { btnSoundProps } from '../uiSounds';
 import SectionHeading from './ui/SectionHeading';
 
@@ -36,10 +35,10 @@ const reveal = (delay = 0) => ({
   transition: { duration: 0.5, delay },
 });
 
-const TimelineItem = ({ job, jobAr, index }) => {
-  const { t, lang } = useLang();
+const TimelineItem = ({ job, index }) => {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
-  const achievements = pick(lang, job.achievements, jobAr?.achievements);
+  const achievements = job.achievements;
   const shown = open ? achievements : achievements.slice(0, VISIBLE_ACHIEVEMENTS);
   const current = index === 0;
 
@@ -56,15 +55,15 @@ const TimelineItem = ({ job, jobAr, index }) => {
         </span>
         <div className="pe-16">
           <p className="text-sm font-bold text-gold" dir="auto">
-            {pick(lang, job.period, jobAr?.period)}
+            {job.period}
           </p>
-          <h4 className="mt-1 font-display text-xl font-bold text-white">{pick(lang, job.position, jobAr?.position)}</h4>
+          <h4 className="mt-1 font-display text-xl font-bold text-white">{job.position}</h4>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-primary">
             <span>{job.company}</span>
             <span className="text-slate-500">•</span>
             <span className="inline-flex items-center gap-1 text-slate-400">
               <MapPin size={13} />
-              {pick(lang, job.location, jobAr?.location)}
+              {job.location}
             </span>
           </p>
         </div>
@@ -152,8 +151,8 @@ const ToolTile = ({ tool }) => {
 };
 
 const Experience = () => {
-  const { t, lang } = useLang();
-  const certs = pick(lang, certifications, certificationsAr);
+  const { t } = useLang();
+  const certs = certifications;
 
   return (
     <section id="experience" className="section">
@@ -164,7 +163,7 @@ const Experience = () => {
         <SubHeading icon={Briefcase}>{t('expCareer')}</SubHeading>
         <ol className="relative space-y-5 before:absolute before:start-[0.55rem] before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-gold before:via-gold/50 before:to-transparent">
           {experience.map((job, i) => (
-            <TimelineItem key={job.company + job.period} job={job} jobAr={experienceAr[i]} index={i} />
+            <TimelineItem key={job.company + job.period} job={job} index={i} />
           ))}
         </ol>
 
@@ -173,18 +172,18 @@ const Experience = () => {
           <motion.div {...reveal()} className="card p-6">
             <SubHeading icon={GraduationCap}>{t('expEducation')}</SubHeading>
             <div className="space-y-5">
-              {education.map((edu, i) => (
+              {education.map((edu) => (
                 <div key={edu.degree} className="border-s-2 border-primary ps-4">
                   <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                    {pick(lang, edu.degree, educationAr[i]?.degree)}
+                    {edu.degree}
                   </h4>
-                  <p className="font-semibold text-sky-700 dark:text-primary">{pick(lang, edu.institution, educationAr[i]?.institution)}</p>
+                  <p className="font-semibold text-sky-700 dark:text-primary">{edu.institution}</p>
                   <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400" dir="ltr">
                     <Calendar size={14} />
                     {edu.period}
                   </p>
                   {edu.details && (
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{pick(lang, edu.details, educationAr[i]?.details)}</p>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{edu.details}</p>
                   )}
                 </div>
               ))}
@@ -204,13 +203,13 @@ const Experience = () => {
           <motion.div {...reveal(0.1)} className="card p-6">
             <SubHeading icon={Award}>{t('expActivities')}</SubHeading>
             <div className="space-y-5">
-              {activities.map((act, i) => (
+              {activities.map((act) => (
                 <div key={act.role} className="border-s-2 border-secondary ps-4">
-                  <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white">{pick(lang, act.role, activitiesAr[i]?.role)}</h4>
+                  <h4 className="font-display text-lg font-bold text-slate-900 dark:text-white">{act.role}</h4>
                   <p className="text-sm font-semibold text-violet-600 dark:text-secondary">
-                    {pick(lang, act.organization, activitiesAr[i]?.organization)}
+                    {act.organization}
                   </p>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{pick(lang, act.description, activitiesAr[i]?.description)}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{act.description}</p>
                 </div>
               ))}
             </div>
@@ -244,7 +243,7 @@ const Experience = () => {
             {Object.entries(skills).map(([category, items], i) => (
               <motion.div key={category} {...reveal(i * 0.05)} className="card p-6 transition hover:border-primary/40">
                 <h4 className="mb-4 font-display text-lg font-bold text-slate-900 dark:text-white">
-                  {pick(lang, category, skillCategoriesAr[category])}
+                  {category}
                 </h4>
                 <ul className="flex flex-wrap gap-2" dir="ltr">
                   {items.map((s) => (

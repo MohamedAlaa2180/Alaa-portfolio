@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'framer-motion';
 import { ArrowDown, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo, stats } from '../data';
-import { personalInfoAr } from '../data.ar';
-import { pick, useLang } from '../i18n';
+import { useLang } from '../i18n';
 import { useUi } from '../ui';
 import { btnSoundProps, externalLinkSoundProps } from '../uiSounds';
 import WhatsappIcon from './ui/WhatsappIcon';
@@ -34,9 +33,9 @@ const Counter = ({ value, suffix }) => {
 };
 
 const Hero = () => {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const { openCv } = useUi();
-  const name = pick(lang, personalInfo.name, personalInfoAr.name);
+  const name = personalInfo.name;
 
   const socials = [
     { href: personalInfo.linkedin, label: 'LinkedIn', Icon: Linkedin },
@@ -84,10 +83,10 @@ const Hero = () => {
             {name}
           </motion.h1>
           <motion.p {...fade(0.2)} className="mt-3 font-display text-xl font-bold text-primary sm:text-2xl">
-            {pick(lang, personalInfo.title, personalInfoAr.title)}
+            {personalInfo.title}
           </motion.p>
           <motion.p {...fade(0.3)} className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-            {pick(lang, personalInfo.shortIntro, personalInfoAr.shortIntro)}
+            {personalInfo.shortIntro}
           </motion.p>
 
           {/* Stats */}
