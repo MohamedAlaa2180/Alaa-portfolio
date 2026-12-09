@@ -119,6 +119,13 @@ The project uses Tailwind CSS. Customize:
 - `tailwind.config.js` - Theme colors, fonts, etc.
 - `src/index.css` - Global styles
 
+### Redesign assets
+
+- **Hero portraits:** put photos in `public/personas/` and set `image` on each entry of `personas` in `src/data.js`. Entries without an image show an icon card.
+- **Company logos:** put logos in `public/logos/` and set `logo` on each entry of `companies` in `src/data.js`.
+- **Background music:** add `public/music/background.mp3`. The music button appears only when the file exists.
+- **Arabic content:** translations live in `src/data.ar.js` (content) and `src/i18n/strings.js` (UI text).
+
 ### Add Project Images
 
 Add project images to `public/projects/` and update image paths in `src/data.js`.

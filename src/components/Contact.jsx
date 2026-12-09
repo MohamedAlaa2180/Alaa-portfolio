@@ -1,93 +1,99 @@
-import { Mail, Phone, MapPin, Linkedin, Github } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data';
+import { useLang } from '../i18n';
+import { useUi } from '../ui';
+import { btnSoundProps, externalLinkSoundProps } from '../uiSounds';
+import SectionHeading from './ui/SectionHeading';
+import WhatsappIcon from './ui/WhatsappIcon';
 
 const Contact = () => {
+  const { t } = useLang();
+  const { openCv } = useUi();
+
+  const channels = [
+    {
+      key: 'contactWhatsapp',
+      value: `+${personalInfo.whatsapp}`,
+      href: `https://wa.me/${personalInfo.whatsapp}`,
+      Icon: WhatsappIcon,
+      tint: 'from-emerald-500 to-green-600',
+    },
+    { key: 'contactEmail', value: personalInfo.email, href: `mailto:${personalInfo.email}`, Icon: Mail, tint: 'from-sky-500 to-blue-600' },
+    {
+      key: 'contactLinkedin',
+      value: personalInfo.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+      href: personalInfo.linkedin,
+      Icon: Linkedin,
+      tint: 'from-blue-600 to-indigo-700',
+    },
+    {
+      key: 'contactGithub',
+      value: personalInfo.github.replace(/^https?:\/\//, ''),
+      href: personalInfo.github,
+      Icon: Github,
+      tint: 'from-slate-600 to-slate-800',
+    },
+  ];
+
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-dark-light">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-bold text-center mb-12 text-gradient">
-          Get In Touch
-        </h2>
-        
-        <div className="bg-white dark:bg-dark rounded-xl p-8 shadow-lg border border-gray-200 dark:border-gray-800">
-          <p className="text-center text-lg text-gray-700 dark:text-gray-300 mb-8">
-            I'm always interested in new opportunities and collaborations. 
-            Feel free to reach out if you'd like to work together!
-          </p>
-          
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-dark-light rounded-lg hover:bg-primary/10 transition-colors group"
+    <section id="contact" className="section overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute bottom-0 start-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-primary/15 blur-[140px]" />
+      </div>
+      <div className="section-inner max-w-5xl">
+        <SectionHeading eyebrow={t('navContact')} title={t('contactTitle')} subtitle={t('contactSubtitle')} />
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {channels.map(({ key, value, href, Icon, tint }, i) => (
+            <motion.a
+              key={key}
+              href={href}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: i * 0.07 }}
+              className="group card flex items-center gap-4 p-5 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10"
+              {...externalLinkSoundProps()}
             >
-              <div className="p-3 bg-primary/10 rounded-full group-hover:bg-primary group-hover:text-white transition-colors">
-                <Mail size={24} className="text-primary group-hover:text-white" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
-                <p className="font-semibold text-gray-900 dark:text-white">{personalInfo.email}</p>
-              </div>
-            </a>
-            
-            <a
-              href={`tel:${personalInfo.phone}`}
-              className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-dark-light rounded-lg hover:bg-primary/10 transition-colors group"
-            >
-              <div className="p-3 bg-primary/10 rounded-full group-hover:bg-primary group-hover:text-white transition-colors">
-                <Phone size={24} className="text-primary group-hover:text-white" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Phone</p>
-                <p className="font-semibold text-gray-900 dark:text-white">{personalInfo.phone}</p>
-              </div>
-            </a>
-            
-            <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-dark-light rounded-lg">
-              <div className="p-3 bg-primary/10 rounded-full">
-                <MapPin size={24} className="text-primary" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Location</p>
-                <p className="font-semibold text-gray-900 dark:text-white">{personalInfo.location}</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center justify-around p-4 bg-gray-50 dark:bg-dark-light rounded-lg">
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full hover:bg-primary/10 transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={28} className="text-primary" />
-              </a>
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full hover:bg-primary/10 transition-colors"
-                aria-label="GitHub"
-              >
-                <Github size={28} className="text-primary" />
-              </a>
-            </div>
-          </div>
-          
-          <div className="text-center">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-lg hover:shadow-lg transition-shadow font-medium text-lg"
-            >
-              <Mail size={20} />
-              Send me an email
-            </a>
-          </div>
+              <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${tint} text-white shadow-lg`}>
+                <Icon size={22} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm text-slate-500 dark:text-slate-400">{t(key)}</span>
+                <span className="block truncate font-semibold text-slate-900 dark:text-white" dir="ltr">
+                  {value}
+                </span>
+              </span>
+              <ArrowUpRight size={20} className="text-slate-400 transition group-hover:text-primary rtl:-scale-x-100" />
+            </motion.a>
+          ))}
         </div>
+
+        <motion.button
+          type="button"
+          onClick={openCv}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.3 }}
+          className="group mt-4 flex w-full items-center gap-4 rounded-2xl bg-gradient-to-r from-primary to-secondary p-5 text-start text-slate-950 shadow-xl shadow-primary/20 transition hover:-translate-y-1"
+          {...btnSoundProps()}
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-950/15">
+            <FileText size={22} />
+          </span>
+          <span className="flex-1">
+            <span className="block font-display text-lg font-bold">{t('contactCv')}</span>
+            <span className="block text-sm opacity-80">{t('contactCvAction')}</span>
+          </span>
+          <ArrowUpRight size={22} className="transition group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+        </motion.button>
       </div>
     </section>
   );
 };
 
 export default Contact;
-

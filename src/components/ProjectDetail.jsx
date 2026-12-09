@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Calendar, Building2, User } from 'lucide-react';
 import { projects } from '../data';
+import { useLang } from '../i18n';
 import ImageLightbox from './ImageLightbox';
 import { btnSoundProps, externalLinkSoundProps, playCloseCard, playHover, playOpenCard } from '../uiSounds';
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
   const navigate = useNavigate();
+  const { t } = useLang();
   const project = projects.find(p => p.id === projectId);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -47,7 +49,7 @@ const ProjectDetail = () => {
           <button
             type="button"
             onClick={handleBackClick}
-            className="text-primary hover:underline"
+            className="text-sky-700 dark:text-primary hover:underline"
             {...btnSoundProps()}
           >
             Return to Projects
@@ -58,20 +60,20 @@ const ProjectDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-dark py-20 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8" dir="ltr">
       <div className="max-w-5xl mx-auto">
         <button
           type="button"
           onClick={handleBackClick}
-          className="flex items-center gap-2 text-primary hover:text-secondary transition-colors mb-8 font-medium"
+          className="flex items-center gap-2 text-sky-700 dark:text-primary hover:text-secondary transition-colors mb-8 font-medium"
           {...btnSoundProps()}
         >
           <ArrowLeft size={20} />
-          Back to Projects
+          {t('backToPortfolio')}
         </button>
 
         <div className="mb-8">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
             {project.title}
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 mb-6">
@@ -84,7 +86,7 @@ const ProjectDetail = () => {
                 href={project.links.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-slate-950 font-semibold rounded-lg hover:bg-primary/90 transition-colors"
                 {...externalLinkSoundProps()}
               >
                 <ExternalLink size={16} />
@@ -96,7 +98,7 @@ const ProjectDetail = () => {
                 href={project.links.appStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-slate-950 font-semibold rounded-lg hover:bg-primary/90 transition-colors"
                 {...externalLinkSoundProps()}
               >
                 <ExternalLink size={16} />
@@ -108,7 +110,7 @@ const ProjectDetail = () => {
                 href={project.links.other}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-secondary text-slate-950 font-semibold rounded-lg hover:bg-secondary/90 transition-colors"
                 {...externalLinkSoundProps()}
               >
                 <ExternalLink size={16} />
@@ -135,7 +137,7 @@ const ProjectDetail = () => {
 
         {/* Screenshots Section - At the top */}
         {project.images.length > 0 && (
-          <div className="bg-gray-50 dark:bg-dark-light rounded-xl p-6 mb-8">
+          <div className="card p-6 mb-8">
             <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
               Screenshots
             </h2>
@@ -180,7 +182,7 @@ const ProjectDetail = () => {
 
         {/* Videos Section */}
         {project.videos.length > 0 && (
-          <div className="bg-gray-50 dark:bg-dark-light rounded-xl p-6 mb-8">
+          <div className="card p-6 mb-8">
             <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
               Videos
             </h2>
@@ -217,7 +219,7 @@ const ProjectDetail = () => {
         )}
 
         {/* About the Project */}
-        <div className="bg-gray-50 dark:bg-dark-light rounded-xl p-6 mb-8">
+        <div className="card p-6 mb-8">
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
             About the Project
           </h2>
@@ -227,14 +229,14 @@ const ProjectDetail = () => {
         </div>
 
         {/* Key Features */}
-        <div className="bg-gray-50 dark:bg-dark-light rounded-xl p-6 mb-8">
+        <div className="card p-6 mb-8">
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
             Key Features
           </h2>
           <ul className="grid md:grid-cols-2 gap-3">
             {project.features.map((feature, index) => (
               <li key={index} className="flex items-start gap-3">
-                <span className="text-primary mt-1">▹</span>
+                <span className="text-sky-700 dark:text-primary mt-1">▹</span>
                 <span className="text-gray-700 dark:text-gray-300">{feature}</span>
               </li>
             ))}
@@ -242,14 +244,14 @@ const ProjectDetail = () => {
         </div>
 
         {/* Achievements */}
-        <div className="bg-gray-50 dark:bg-dark-light rounded-xl p-6 mb-8">
+        <div className="card p-6 mb-8">
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
             Achievements
           </h2>
           <ul className="grid md:grid-cols-2 gap-3">
             {project.achievements.map((achievement, index) => (
               <li key={index} className="flex items-start gap-3">
-                <span className="text-primary mt-1">✓</span>
+                <span className="text-sky-700 dark:text-primary mt-1">✓</span>
                 <span className="text-gray-700 dark:text-gray-300">{achievement}</span>
               </li>
             ))}
@@ -257,7 +259,7 @@ const ProjectDetail = () => {
         </div>
 
         {/* Project Info - At the bottom */}
-        <div className="bg-gray-50 dark:bg-dark-light rounded-xl p-6">
+        <div className="card p-6">
           <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
             Project Information
           </h2>
@@ -287,7 +289,7 @@ const ProjectDetail = () => {
                 {project.technologies.map((tech, index) => (
                   <span
                     key={index}
-                    className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium"
+                    className="px-3 py-1 bg-primary/10 text-sky-700 dark:text-primary rounded-full text-sm font-medium"
                   >
                     {tech}
                   </span>

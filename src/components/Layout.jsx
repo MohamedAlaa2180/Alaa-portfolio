@@ -1,107 +1,76 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Moon, Sun, Menu, X } from 'lucide-react';
-import Navigation from './Navigation';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import Header from './Header';
 import ChatWidget from './ChatWidget';
-import { btnSoundProps } from '../uiSounds';
+import CvModal from './CvModal';
+import BackToTop from './BackToTop';
+import { UiContext } from '../ui';
+import { useLang, pick } from '../i18n';
+import { personalInfo } from '../data';
+import { personalInfoAr } from '../data.ar';
+import { externalLinkSoundProps } from '../uiSounds';
+
+const THEME_KEY = 'portfolio-theme';
 
 const Layout = ({ children }) => {
-  const [darkMode, setDarkMode] = useState(true);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
+  const { t, lang } = useLang();
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem(THEME_KEY) !== 'light');
+  const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem(THEME_KEY, darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
+  const openCv = useCallback(() => setCvOpen(true), []);
+  const closeCv = useCallback(() => setCvOpen(false), []);
+  const ui = useMemo(() => ({ openCv }), [openCv]);
+
   return (
-    <div className="min-h-screen">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex-1">
-              {isHomePage ? (
-                <Navigation />
-              ) : (
-                <Link
-                  to="/"
-                  className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors font-medium"
-                  {...btnSoundProps()}
-                >
-                  ← Back to Portfolio
-                </Link>
-              )}
+    <UiContext.Provider value={ui}>
+      <div className="min-h-screen overflow-x-clip">
+        <Header darkMode={darkMode} onToggleTheme={() => setDarkMode((v) => !v)} />
+
+        <main>{children}</main>
+
+        <footer className="relative border-t border-slate-200 dark:border-white/10 bg-white dark:bg-dark-light">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
+            <div className="text-center sm:text-start">
+              <p className="font-display font-semibold text-slate-900 dark:text-white">
+                {pick(lang, personalInfo.name, personalInfoAr.name)}
+              </p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                &copy; {new Date().getFullYear()} · {t('footerRights')}
+              </p>
             </div>
-            
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setDarkMode(!darkMode)}
-                className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-light transition-colors"
-                aria-label="Toggle dark mode"
-                {...btnSoundProps()}
-              >
-                {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
-              
-              {isHomePage && (
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-light transition-colors"
-                  aria-label="Toggle menu"
-                  {...btnSoundProps()}
+            <div className="flex items-center gap-2">
+              {[
+                { href: personalInfo.linkedin, label: 'LinkedIn', Icon: Linkedin },
+                { href: personalInfo.github, label: 'GitHub', Icon: Github },
+                { href: `mailto:${personalInfo.email}`, label: 'Email', Icon: Mail },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener noreferrer"
+                  className="icon-btn"
+                  aria-label={label}
+                  {...externalLinkSoundProps()}
                 >
-                  {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-                </button>
-              )}
+                  <Icon size={18} />
+                </a>
+              ))}
             </div>
           </div>
-          
-          {isHomePage && mobileMenuOpen && (
-            <nav className="md:hidden py-4 border-t border-gray-200 dark:border-gray-800">
-              <div className="flex flex-col gap-2">
-                {['About', 'Experience', 'Projects', 'Recommendations', 'Skills'].map((item) => (
-                  <a
-                    key={item}
-                    href={`#${item.toLowerCase()}`}
-                    className="px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-light transition-colors"
-                    {...btnSoundProps({
-                      onClick: () => setMobileMenuOpen(false),
-                    })}
-                  >
-                    {item}
-                  </a>
-                ))}
-              </div>
-            </nav>
-          )}
-        </div>
-      </header>
+        </footer>
 
-      <main className="pt-16">
-        {children}
-      </main>
-
-      <ChatWidget />
-
-      <footer className="bg-gray-50 dark:bg-dark-light py-8 text-center text-gray-600 dark:text-gray-400 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5 dark:opacity-10 pointer-events-none">
-          <div className="absolute top-4 left-10 text-2xl font-mono text-primary">{`//`}</div>
-          <div className="absolute bottom-4 right-10 text-2xl font-mono text-secondary">{`/* */`}</div>
-        </div>
-        <p className="relative z-10">
-          &copy; {new Date().getFullYear()} Mohamed Alaa. All rights reserved.
-        </p>
-      </footer>
-    </div>
+        <BackToTop />
+        <ChatWidget />
+        <CvModal open={cvOpen} onClose={closeCv} />
+      </div>
+    </UiContext.Provider>
   );
 };
 
 export default Layout;
-

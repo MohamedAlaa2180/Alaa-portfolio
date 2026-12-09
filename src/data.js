@@ -7,6 +7,11 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/m1-mohamedalaa/",
   github: "https://github.com/MohamedAlaa2180",
   hackerrank: "https://www.hackerrank.com/profile/mohamedalaasale1",
+  // Digits only, with country code, for https://wa.me/<number>
+  whatsapp: "201555117858",
+  resume: "/Alaa-portfolio/resume.pdf",
+  resumePublicUrl: "https://mohamedalaa2180.github.io/Alaa-portfolio/resume.pdf",
+  shortIntro: "I build games, VR training and interactive simulations in Unity, and lead the teams that ship them. 600K+ downloads across published titles, from multiplayer card games to Meta Quest labs.",
   summary: "Senior Unity Engineer with 7+ years of expertise in game development, AR/VR solutions, and interactive experiences. Led development teams at Genesis Creations through July 2026, delivering cutting-edge VR training platforms and innovative multiplayer games. Proven track record with 600K+ combined downloads across published titles, including Kortifo (200K+), Experience Makkah (250K+), and Rehlatie (150K+). Specialized in multiplayer systems, VR/AR development, performance optimization, and scalable architecture design. Expert in Unity, C#, Photon/Netcode, Meta SDK, Firebase, and cloud services integration."
 };
 
@@ -1235,3 +1240,62 @@ export const recommendations = [
   },
 ];
 
+
+// Headline numbers shown in the hero.
+export const stats = [
+  { id: "years", value: 7, suffix: "+", labelKey: "statYears" },
+  { id: "downloads", value: 600, suffix: "K+", labelKey: "statDownloads" },
+  { id: "projects", value: 17, suffix: "", labelKey: "statProjects" },
+  { id: "companies", value: 7, suffix: "", labelKey: "statCompanies" }
+];
+
+// The row of portraits in the hero, one per role. Put the photos in
+// public/personas/ and set `image`; a persona without an image shows its icon.
+export const personas = [
+  { id: "lead", label: "Team Lead", labelAr: "قائد فريق", icon: "users", image: "/Alaa-portfolio/profile.jpeg" },
+  { id: "unity", label: "Unity Engineer", labelAr: "مهندس Unity", icon: "code", image: null },
+  { id: "vr", label: "VR Developer", labelAr: "مطور واقع افتراضي", icon: "glasses", image: null },
+  { id: "gamer", label: "Game Developer", labelAr: "مطور ألعاب", icon: "gamepad", image: null },
+  { id: "multiplayer", label: "Multiplayer", labelAr: "أنظمة الأونلاين", icon: "network", image: null },
+  { id: "mentor", label: "Mentor", labelAr: "مدرب ومرشد", icon: "graduation", image: null },
+  { id: "ai", label: "AI Tinkerer", labelAr: "مطور ذكاء اصطناعي", icon: "sparkles", image: null }
+];
+
+// Companies and clients grid. Drop a logo in public/logos/ and set `logo`.
+export const companies = [
+  { name: "Genesis Creations", logo: null, url: "" },
+  { name: "Nahdet Misr", logo: null, url: "" },
+  { name: "UMAMI Games", logo: null, url: "" },
+  { name: "AASTMT", logo: null, url: "" },
+  { name: "EDGE PRO", logo: null, url: "" },
+  { name: "AVATARIS", logo: null, url: "" },
+  { name: "Vhorus", logo: null, url: "" },
+  { name: "Cloud Soft", logo: null, url: "" },
+  { name: "Coursera", logo: null, url: "" },
+  { name: "Traverse Summit", logo: null, url: "" }
+];
+
+// Engines and tools. `icon` is a devicon path (cdn.jsdelivr.net/gh/devicons/devicon);
+// tools without one show their initials. `invert` flips dark logos in dark mode.
+export const tools = [
+  { name: "Unity", icon: "unity/unity-original.svg", invert: true },
+  { name: "C#", icon: "csharp/csharp-original.svg" },
+  { name: "Meta Quest / OpenXR", icon: null, short: "XR" },
+  { name: "Photon", icon: null, short: "PUN" },
+  { name: "Firebase", icon: "firebase/firebase-original.svg" },
+  { name: ".NET", icon: "dotnetcore/dotnetcore-original.svg" },
+  { name: "Android", icon: "android/android-original.svg" },
+  { name: "iOS", icon: "apple/apple-original.svg", invert: true },
+  { name: "Git", icon: "git/git-original.svg" },
+  { name: "GitHub", icon: "github/github-original.svg", invert: true },
+  { name: "Visual Studio", icon: "visualstudio/visualstudio-original.svg" },
+  { name: "Rider", icon: "rider/rider-original.svg" },
+  { name: "Figma", icon: "figma/figma-original.svg" },
+  { name: "Blender", icon: "blender/blender-original.svg" },
+  { name: "Jira", icon: "jira/jira-original.svg" },
+  { name: "Trello", icon: "trello/trello-original.svg" },
+  { name: "PostgreSQL", icon: "postgresql/postgresql-original.svg" },
+  { name: "MySQL", icon: "mysql/mysql-original.svg" },
+  { name: "Python", icon: "python/python-original.svg" },
+  { name: "Postman", icon: "postman/postman-original.svg" }
+];

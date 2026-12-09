@@ -1,162 +1,211 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Bot, Gamepad2, Glasses, LayoutGrid, Monitor, Play, Smartphone, X } from 'lucide-react';
 import { projects } from '../data';
-import { btnSoundProps, projectCardSoundProps } from '../uiSounds';
+import { projectsAr } from '../data.ar';
+import { pick, useLang } from '../i18n';
+import { btnSoundProps, playCloseCard, playOpenCard, projectCardSoundProps } from '../uiSounds';
+import SectionHeading from './ui/SectionHeading';
+import Modal from './ui/Modal';
 
-const projectGroups = [
-  {
-    id: 'unity',
-    title: 'Unity Projects',
-    items: projects.filter((project) => project.category !== 'ai'),
-  },
-  {
-    id: 'ai',
-    title: 'AI Projects',
-    items: projects.filter((project) => project.category === 'ai'),
-  },
-].filter((group) => group.items.length > 0);
+// Which showcase tab a project belongs to.
+export function projectCategory(p) {
+  if (p.category === 'ai') return 'ai';
+  const text = [...p.tags, ...p.platform].join(' ');
+  if (/\bVR\b|Virtual Reality|Meta Quest/i.test(text)) return 'vr';
+  if (/Android|iOS/i.test(p.platform.join(' '))) return 'mobile';
+  return 'pc';
+}
 
-let rememberedTab = projectGroups[0]?.id ?? 'unity';
+const TABS = [
+  { id: 'all', key: 'worksAll', Icon: LayoutGrid },
+  { id: 'vr', key: 'worksVr', Icon: Glasses },
+  { id: 'mobile', key: 'worksMobile', Icon: Smartphone },
+  { id: 'pc', key: 'worksPc', Icon: Monitor },
+  { id: 'ai', key: 'worksAi', Icon: Bot },
+]
+  .map((tab) => ({
+    ...tab,
+    items: tab.id === 'all' ? projects : projects.filter((p) => projectCategory(p) === tab.id),
+  }))
+  .filter((tab) => tab.items.length > 0);
+
+let rememberedTab = 'all';
+
+const ProjectCard = ({ project, onPlay }) => {
+  const { t, lang } = useLang();
+  const [broken, setBroken] = useState(false);
+  const video = project.videos?.[0];
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.3 }}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-dark-card transition duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
+    >
+      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20">
+        {project.thumbnail && !broken ? (
+          <img
+            src={project.thumbnail}
+            alt={project.title}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            onError={() => setBroken(true)}
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-slate-500">
+            {project.category === 'ai' ? <Bot size={56} /> : <Gamepad2 size={56} />}
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-60 transition group-hover:opacity-90" />
+        {video && (
+          <button
+            type="button"
+            onClick={() => onPlay(project)}
+            className="absolute inset-0 z-10 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-xl transition duration-300 hover:scale-110 hover:bg-primary group-hover:opacity-100 sm:opacity-0"
+            aria-label={`${t('worksPlay')}: ${project.title}`}
+            {...btnSoundProps()}
+          >
+            <Play size={26} className="ms-1" fill="currentColor" />
+          </button>
+        )}
+        {project.company && (
+          <span className="absolute start-3 top-3 rounded-full bg-slate-950/60 px-3 py-1 text-xs font-medium text-white backdrop-blur" dir="ltr">
+            {project.company}
+          </span>
+        )}
+      </div>
+
+      <Link
+        to={`/project/${project.id}`}
+        className="flex flex-1 flex-col p-5 after:absolute after:inset-0 after:content-['']"
+        {...projectCardSoundProps()}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white transition group-hover:text-sky-700 dark:group-hover:text-primary">
+            {project.title}
+          </h3>
+          <ArrowUpRight
+            size={20}
+            className="shrink-0 text-slate-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary rtl:-scale-x-100"
+          />
+        </div>
+        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          {pick(lang, project.shortDescription, projectsAr[project.id]?.shortDescription)}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-1.5" dir="ltr">
+          {project.tags.slice(0, 4).map((tag) => (
+            <span key={tag} className="chip">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </Link>
+    </motion.article>
+  );
+};
 
 const Projects = () => {
+  const { t } = useLang();
   const [activeId, setActiveId] = useState(rememberedTab);
-  const activeGroup = projectGroups.find((group) => group.id === activeId) ?? projectGroups[0];
+  const [playing, setPlaying] = useState(null);
+  const active = TABS.find((tab) => tab.id === activeId) ?? TABS[0];
 
-  const selectGroup = (id) => {
+  const select = (id) => {
     rememberedTab = id;
     setActiveId(id);
   };
 
+  const play = (project) => {
+    playOpenCard();
+    setPlaying(project);
+  };
+
+  const stop = () => {
+    playCloseCard();
+    setPlaying(null);
+  };
+
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-dark-light">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-4xl font-bold text-center mb-12 text-gradient"
-        >
-          Featured Projects
-        </motion.h2>
-
-        <div className="flex justify-center mb-10">
-          <div
-            role="tablist"
-            aria-label="Project categories"
-            className="inline-flex rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-dark p-1"
-          >
-            {projectGroups.map((group) => {
-              const selected = group.id === activeGroup.id;
-              return (
-                <button
-                  key={group.id}
-                  id={`projects-tab-${group.id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls={`projects-panel-${group.id}`}
-                  onClick={() => selectGroup(group.id)}
-                  className={`px-5 py-2 rounded-full text-sm sm:text-base font-medium transition-colors ${
-                    selected
-                      ? 'bg-primary text-white'
-                      : 'text-gray-600 dark:text-gray-300 hover:text-primary'
-                  }`}
-                  {...btnSoundProps()}
-                >
-                  {group.title}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div
-          role="tabpanel"
-          id={`projects-panel-${activeGroup.id}`}
-          aria-labelledby={`projects-tab-${activeGroup.id}`}
-        >
-          <motion.div
-            key={activeGroup.id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {activeGroup.items.map((project, index) => (
-                  <motion.div
-                    key={project.id}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    <Link
-                      to={`/project/${project.id}`}
-                      className="bg-white dark:bg-dark rounded-xl overflow-hidden hover:shadow-xl transition-all hover:scale-105 border border-gray-200 dark:border-gray-800 flex flex-col group block h-full"
-                      {...projectCardSoundProps()}
-                    >
-                    <div className="h-48 bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center relative overflow-hidden">
-                      {project.thumbnail ? (
-                        <>
-                          <img
-                            src={project.thumbnail}
-                            alt={project.title}
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              e.target.style.display = 'none';
-                              e.target.nextElementSibling.style.display = 'flex';
-                            }}
-                          />
-                          <div className="hidden w-full h-full items-center justify-center">
-                            <div className="text-6xl">{project.category === 'ai' ? 'AI' : '🎮'}</div>
-                          </div>
-                        </>
-                      ) : (
-                        <div className="text-6xl group-hover:scale-110 transition-transform">
-                          {project.category === 'ai' ? 'AI' : '🎮'}
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </div>
-                    
-                    <div className="p-6 flex-1 flex flex-col">
-                      <div className="flex items-start justify-between mb-3">
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors">
-                          {project.title}
-                        </h3>
-                        <ArrowRight 
-                          size={20} 
-                          className="text-primary opacity-0 group-hover:opacity-100 transition-opacity"
-                        />
-                      </div>
-                      
-                      <p className="text-gray-600 dark:text-gray-400 mb-4 flex-1">
-                        {project.shortDescription}
-                      </p>
-                      
-                      <div className="flex flex-wrap gap-2">
-                        {project.tags.map((tag, idx) => (
-                          <span
-                            key={idx}
-                            className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    </Link>
-                  </motion.div>
-            ))}
-          </motion.div>
-        </div>
+    <section id="projects" className="section">
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-40 -start-40 h-96 w-96 rounded-full bg-secondary/10 blur-[120px]" />
       </div>
+      <div className="section-inner">
+        <SectionHeading eyebrow={t('navWorks')} title={t('worksTitle')} subtitle={t('worksSubtitle')} />
+
+        <div className="no-scrollbar -mx-4 mb-10 flex justify-start gap-2 overflow-x-auto px-4 sm:justify-center" role="tablist" aria-label={t('worksTitle')}>
+          {TABS.map(({ id, key, Icon, items }) => {
+            const selected = id === active.id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="projects-panel"
+                onClick={() => select(id)}
+                className={`relative inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  selected ? 'text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+                {...btnSoundProps()}
+              >
+                {selected && (
+                  <motion.span
+                    layoutId="works-tab"
+                    className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-primary to-secondary shadow-lg shadow-primary/25"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                )}
+                {!selected && <span className="absolute inset-0 -z-20 rounded-xl border border-slate-200 dark:border-white/10" />}
+                <Icon size={16} />
+                {t(key)}
+                <span className={`rounded-md px-1.5 text-xs ${selected ? 'bg-slate-950/15' : 'bg-slate-100 dark:bg-white/10'}`}>
+                  {items.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <motion.div id="projects-panel" role="tabpanel" layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {active.items.map((project) => (
+              <ProjectCard key={project.id} project={project} onPlay={play} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      <Modal
+        open={!!playing}
+        onClose={stop}
+        label={playing?.title}
+        className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-black shadow-2xl"
+      >
+        {playing && (
+          <>
+            <video src={playing.videos[0]} poster={playing.thumbnail} controls autoPlay playsInline className="max-h-[80vh] w-full" />
+            <div className="flex items-center justify-between gap-3 bg-slate-950 px-4 py-3">
+              <p className="font-display font-semibold text-white">{playing.title}</p>
+              <div className="flex items-center gap-2">
+                <Link to={`/project/${playing.id}`} className="btn-primary px-4 py-2 text-sm" onClick={() => setPlaying(null)}>
+                  {t('worksDetails')}
+                </Link>
+                <button type="button" onClick={stop} className="icon-btn text-white" aria-label={t('close')}>
+                  <X size={20} />
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </Modal>
     </section>
   );
 };
 
 export default Projects;
-

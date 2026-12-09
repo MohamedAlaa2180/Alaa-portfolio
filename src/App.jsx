@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { logEvent } from 'firebase/analytics';
 import { analytics } from './firebase';
 import Layout from './components/Layout';
+import { LanguageProvider } from './i18n';
 import Home from './components/Home';
 import ProjectDetail from './components/ProjectDetail';
 
@@ -25,15 +26,17 @@ function AnalyticsTracker() {
 
 function App() {
   return (
-    <Router basename="/Alaa-portfolio">
-      <AnalyticsTracker />
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project/:projectId" element={<ProjectDetail />} />
-        </Routes>
-      </Layout>
-    </Router>
+    <LanguageProvider>
+      <Router basename="/Alaa-portfolio">
+        <AnalyticsTracker />
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/project/:projectId" element={<ProjectDetail />} />
+          </Routes>
+        </Layout>
+      </Router>
+    </LanguageProvider>
   );
 }
 
