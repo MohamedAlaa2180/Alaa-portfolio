@@ -11,7 +11,7 @@ export const personalInfo = {
   whatsapp: "201555117858",
   resume: "/Alaa-portfolio/resume.pdf",
   resumePublicUrl: "https://mohamedalaa2180.github.io/Alaa-portfolio/resume.pdf",
-  shortIntro: "I build games, VR training and interactive simulations in Unity, and lead the teams that ship them. 600K+ downloads across published titles, from multiplayer card games to Meta Quest labs.",
+  shortIntro: "I build every kind of Unity app: 2D and 3D games for mobile, PC and the web, VR and AR experiences, and interactive simulations. I also lead the teams that ship them, with 600K+ downloads across published titles.",
   summary: "Senior Unity Engineer with 8+ years of expertise in game development, AR/VR solutions, and interactive experiences. Led development teams at Genesis Creations through July 2026, delivering cutting-edge VR training platforms and innovative multiplayer games. Proven track record with 600K+ combined downloads across published titles, including Kortifo (200K+), Experience Makkah (250K+), and Rehlatie (150K+). Specialized in multiplayer systems, VR/AR development, performance optimization, and scalable architecture design. Expert in Unity, C#, Photon/Netcode, Meta SDK, Firebase, and cloud services integration."
 };
 
