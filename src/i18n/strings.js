@@ -40,7 +40,7 @@ export const strings = {
     present: 'Present',
 
     worksTitle: 'Project Showcase & Works',
-    worksSubtitle: 'Select a category to browse projects by studio. Play a preview or open a project for the full story, media and store links.',
+    worksSubtitle: 'Select a category to browse projects, newest first. Play a preview or open a project for the full story, media and store links.',
     worksAll: 'All',
     worksVr: 'VR & XR',
     worksMobile: 'Mobile Games',

@@ -17,40 +17,38 @@ export function projectCategory(p) {
   return 'pc';
 }
 
+// Newest first: by when a project ended, then when it started, from its
+// `duration` text ("2026 · v1.0.5", "2024 - 2025", "October 2022 - April 2024").
+// Projects with the same dates keep their order in data.js.
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+function projectDates(p) {
+  const points = [...(p.duration || '').matchAll(/(?:([A-Za-z]+)\s+)?((?:19|20)\d{2})/g)].map(([, month, year]) => {
+    const m = month ? MONTHS.indexOf(month.slice(0, 3).toLowerCase()) : -1;
+    return Number(year) * 12 + (m >= 0 ? m : 11);
+  });
+  return points.length ? { start: points[0], end: points[points.length - 1] } : { start: 0, end: 0 };
+}
+
+const newestFirst = (list) =>
+  list
+    .map((p, i) => ({ p, i, ...projectDates(p) }))
+    .sort((a, b) => b.end - a.end || b.start - a.start || a.i - b.i)
+    .map(({ p }) => p);
+
+// The year (or year range) shown on a card.
+const projectYears = (p) => {
+  const years = [...new Set((p.duration || '').match(/(?:19|20)\d{2}/g) || [])];
+  return years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : years[0] || '';
+};
+
 const TABS = [
   { id: 'vr', key: 'worksVr', Icon: Glasses, tint: 'text-pink-400 border-pink-400/40 bg-pink-500/10' },
   { id: 'mobile', key: 'worksMobile', Icon: Smartphone, tint: 'text-amber-300 border-amber-300/40 bg-amber-400/10' },
   { id: 'pc', key: 'worksPc', Icon: Monitor, tint: 'text-violet-300 border-violet-300/40 bg-violet-400/10' },
   { id: 'ai', key: 'worksAi', Icon: Bot, tint: 'text-sky-300 border-sky-300/40 bg-sky-400/10' },
 ]
-  .map((tab) => ({ ...tab, items: projects.filter((p) => projectCategory(p) === tab.id) }))
+  .map((tab) => ({ ...tab, items: newestFirst(projects.filter((p) => projectCategory(p) === tab.id)) }))
   .filter((tab) => tab.items.length > 0);
-
-// Projects of a tab, grouped by studio / company in first-seen order.
-function groupByCompany(items) {
-  const groups = new Map();
-  items.forEach((p) => {
-    const key = p.company || 'Other';
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(p);
-  });
-  return [...groups.entries()].map(([company, list]) => ({
-    company,
-    items: list,
-    platforms: [...new Set(list.flatMap((p) => p.platform.map((x) => x.replace(/\s*\(.*\)/, ''))))].slice(0, 4),
-  }));
-}
-
-const initials = (name) =>
-  name
-    .replace(/\(.*\)/, '')
-    .replace(/[^A-Za-z0-9 ]/g, ' ')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 3)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase();
 
 let rememberedTab = TABS[0]?.id;
 
@@ -106,7 +104,14 @@ const ProjectCard = ({ project, onPlay }) => {
         aria-label={`${t('worksDetails')}: ${project.title}`}
         {...projectCardSoundProps()}
       >
-        <h3 className="font-display font-bold text-white transition group-hover:text-gold">{project.title}</h3>
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="font-display font-bold text-white transition group-hover:text-gold">{project.title}</h3>
+          {projectYears(project) && (
+            <span className="shrink-0 text-xs font-semibold text-gold/80" dir="ltr">
+              {projectYears(project)}
+            </span>
+          )}
+        </div>
         <p className="mt-1 line-clamp-2 text-sm text-slate-400">
           {project.shortDescription}
         </p>
@@ -180,7 +185,7 @@ const Projects = () => {
           })}
         </div>
 
-        <div id="projects-panel" role="tabpanel" className="space-y-8">
+        <div id="projects-panel" role="tabpanel">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -188,30 +193,12 @@ const Projects = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className="space-y-8"
             >
-              {groupByCompany(active.items).map((group) => (
-                <div key={group.company} className="rounded-3xl border border-white/10 bg-white/[0.015] p-4 sm:p-5">
-                  <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl border border-gold/60 bg-gradient-to-r from-gold/[0.07] to-transparent px-5 py-4">
-                    <div className="min-w-0">
-                      <h3 className="font-display text-xl font-extrabold text-white" dir="auto">
-                        {group.company}
-                      </h3>
-                      <p className="mt-0.5 text-sm font-semibold text-gold" dir="ltr">
-                        {group.items.length} {t('worksCount')} · {group.platforms.join(' · ')}
-                      </p>
-                    </div>
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-[#0c2238] font-display text-sm font-extrabold text-white">
-                      {initials(group.company)}
-                    </span>
-                  </div>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                    {group.items.map((project) => (
-                      <ProjectCard key={project.id} project={project} onPlay={play} />
-                    ))}
-                  </div>
-                </div>
-              ))}
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {active.items.map((project) => (
+                  <ProjectCard key={project.id} project={project} onPlay={play} />
+                ))}
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
