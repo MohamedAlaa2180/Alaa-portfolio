@@ -46,6 +46,7 @@ export const strings = {
     worksMobile: 'Mobile Games',
     worksPc: 'PC & Simulations',
     worksAi: 'AI & Tools',
+    worksWeb: 'Web & Full-stack',
     worksPlay: 'Play preview',
     worksDetails: 'View project',
     worksCount: 'projects',

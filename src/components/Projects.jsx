@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Bot, Gamepad2, Glasses, Monitor, Play, Smartphone, X } from 'lucide-react';
+import { ArrowUpRight, Bot, Gamepad2, Glasses, Globe, Monitor, Play, Smartphone, X } from 'lucide-react';
 import { projects } from '../data';
 import { useLang } from '../i18n';
 import { btnSoundProps, playCloseCard, playOpenCard, projectCardSoundProps } from '../uiSounds';
@@ -11,6 +11,7 @@ import Modal from './ui/Modal';
 // Which showcase tab a project belongs to.
 export function projectCategory(p) {
   if (p.category === 'ai') return 'ai';
+  if (p.category === 'web') return 'web';
   const text = [...p.tags, ...p.platform].join(' ');
   if (/\bVR\b|Virtual Reality|Meta Quest/i.test(text)) return 'vr';
   if (/Android|iOS/i.test(p.platform.join(' '))) return 'mobile';
@@ -46,6 +47,7 @@ const TABS = [
   { id: 'mobile', key: 'worksMobile', Icon: Smartphone, tint: 'text-amber-300 border-amber-300/40 bg-amber-400/10' },
   { id: 'pc', key: 'worksPc', Icon: Monitor, tint: 'text-violet-300 border-violet-300/40 bg-violet-400/10' },
   { id: 'ai', key: 'worksAi', Icon: Bot, tint: 'text-sky-300 border-sky-300/40 bg-sky-400/10' },
+  { id: 'web', key: 'worksWeb', Icon: Globe, tint: 'text-emerald-300 border-emerald-300/40 bg-emerald-400/10' },
 ]
   .map((tab) => ({ ...tab, items: newestFirst(projects.filter((p) => projectCategory(p) === tab.id)) }))
   .filter((tab) => tab.items.length > 0);
@@ -77,7 +79,7 @@ const ProjectCard = ({ project, onPlay }) => {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-slate-500">
-            {project.category === 'ai' ? <Bot size={48} /> : <Gamepad2 size={48} />}
+            {project.category === 'ai' ? <Bot size={48} /> : project.category === 'web' ? <Globe size={48} /> : <Gamepad2 size={48} />}
           </div>
         )}
         <div className="absolute inset-0 bg-dark/10 transition group-hover:bg-dark/30" />
@@ -156,7 +158,7 @@ const Projects = () => {
       <div className="section-inner">
         <SectionHeading back={{ href: '#experience', label: t('backExperience') }} title={t('worksTitle')} subtitle={t('worksSubtitle')} />
 
-        <div className="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4" role="tablist" aria-label={t('worksTitle')}>
+        <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label={t('worksTitle')}>
           {TABS.map(({ id, key, Icon, tint, items }) => {
             const selected = id === active.id;
             return (

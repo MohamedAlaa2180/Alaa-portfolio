@@ -1054,6 +1054,74 @@ export const projects = [
       appStore: "",
       other: ""
     }
+  },
+  {
+    id: "tasks-manager",
+    category: "web",
+    title: "Task Manager",
+    shortDescription: "Full-stack, Trello-style team task manager: a NestJS and PostgreSQL REST API with a React board, deployed for free on Render, Neon and Cloudflare.",
+    description: "Task Manager is a team task board in the style of Trello. People register, create projects, add members, and move tasks between To do, In progress and Done. Each task has a priority, due date, assignee, tags, comments and file attachments.\n\nThe backend is a REST API in NestJS 12 and TypeScript, backed by PostgreSQL through Drizzle ORM. It signs people in with short-lived access tokens and rotating refresh tokens stored in the database, and revokes the whole login when a refresh token is reused. Policies decide who may change what, and people outside a project get a 404 rather than a hint that it exists. Lists are paginated, filtered, sorted and searchable. Deleting a task is a soft delete the owner can undo, and moving many tasks at once runs in one transaction. The API has rate limiting, security headers, CORS, Swagger docs and end-to-end tests that run against a real PostgreSQL database.\n\nThe frontend is React 19 with TanStack Query, drag and drop for mouse, touch and keyboard, filters kept in the address, and a centered task window. It renews logins in the background, moves cards before the server answers and puts them back if it refuses, and has 135 tests. The API runs as a Docker image on Render's free plan with the database on Neon, and the app is served by Cloudflare. The free API sleeps when idle, so the app pings it on load and shows a \"Waking up the server\" message during the first slow request.",
+    thumbnail: "/Alaa-portfolio/projects/tasks-manager/TasksManager_Board.png",
+    platform: ["Web"],
+    technologies: [
+      "NestJS 12",
+      "TypeScript",
+      "PostgreSQL 16",
+      "Drizzle ORM",
+      "JWT (access + refresh tokens)",
+      "Swagger / OpenAPI",
+      "Vitest",
+      "Docker",
+      "React 19",
+      "TanStack Query",
+      "React Router",
+      "Tailwind CSS 4",
+      "dnd-kit",
+      "React Hook Form + Zod",
+      "MSW",
+      "Render",
+      "Neon",
+      "Cloudflare Workers"
+    ],
+    tags: ["Full-stack", "REST API", "NestJS", "React", "PostgreSQL"],
+    role: "Solo Developer",
+    duration: "2026",
+    company: "Personal Project",
+    features: [
+      "Register and sign in with short-lived access tokens and rotating refresh tokens kept in PostgreSQL",
+      "Reusing a refresh token revokes that whole login and logs it as possible theft",
+      "Projects with an owner and members; people outside a project get a 404, not a hint that it exists",
+      "Tasks with status, priority, due date and assignee, plus pagination, filters, sorting and search",
+      "Soft delete with undo for the project owner, and a bulk move that runs in one transaction",
+      "Tags, comments and file attachments, checked for access before anything is stored",
+      "Rate limiting on sign-in, security headers, CORS and Swagger docs",
+      "Trello-style board: colored projects, lists that scroll sideways, drag and drop with mouse, touch or keyboard",
+      "Filters and sorting kept in the address, so a reload or a shared link keeps them",
+      "Centered task window with editable fields, tags, comments and attachments",
+      "A \"Waking up the server\" banner while the free API starts"
+    ],
+    achievements: [
+      "Built and deployed both halves alone: API, database, frontend, Docker image and hosting",
+      "End-to-end API tests against a real PostgreSQL database, plus 135 frontend tests",
+      "Hosted for free on Render, Neon and Cloudflare, with migrations applied on each deploy",
+      "Found Render's three proxies by inspecting the forwarded headers, so rate limiting sees each visitor's real IP and can't be fooled by a fake header",
+      "Cards move instantly and go back if the server refuses, and logins renew once even when many requests expire together"
+    ],
+    images: [
+      "/Alaa-portfolio/projects/tasks-manager/TasksManager_Board.png",
+      "/Alaa-portfolio/projects/tasks-manager/TasksManager_Task.png",
+      "/Alaa-portfolio/projects/tasks-manager/TasksManager_Projects.png",
+      "/Alaa-portfolio/projects/tasks-manager/TasksManager_API.png"
+    ],
+    videos: [],
+    links: {
+      playStore: "",
+      appStore: "",
+      other: "",
+      live: "https://tasks-manager-front.mohamedalaasalem1.workers.dev",
+      apiDocs: "https://tasks-manager-z8ei.onrender.com/api/docs",
+      github: []
+    }
   }
 ];
 

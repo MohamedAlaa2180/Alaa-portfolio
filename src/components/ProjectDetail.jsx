@@ -117,6 +117,30 @@ const ProjectDetail = () => {
                 Meta Quest
               </a>
             )}
+            {project.links.live && (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-slate-950 font-semibold rounded-lg hover:bg-primary/90 transition-colors"
+                {...externalLinkSoundProps()}
+              >
+                <ExternalLink size={16} />
+                Live demo
+              </a>
+            )}
+            {project.links.apiDocs && (
+              <a
+                href={project.links.apiDocs}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-secondary text-slate-950 font-semibold rounded-lg hover:bg-secondary/90 transition-colors"
+                {...externalLinkSoundProps()}
+              >
+                <ExternalLink size={16} />
+                API docs
+              </a>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-6 text-sm text-gray-600 dark:text-gray-400">
